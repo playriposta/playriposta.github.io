@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-tr="Riposta: burada sayfa yok">Riposta: no page here</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3c3c3f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f6f7" media="(prefers-color-scheme: light)">
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark light;--ink:#f0f2f5;--quiet:#bfc2c9;--floor:#19191b;--wall:radial-gradient(130% 640px at 28% -80px,#4a4a4d,#2c2c2f 48%,#19191b);--line:#ffffff2e;--solid:#f0f2f5;--on:#0d0d0e}
+@media (prefers-color-scheme:light){:root{--ink:#17181a;--quiet:#4b4f57;--floor:#d6d7da;--wall:radial-gradient(130% 640px at 28% -80px,#fcfcfc,#e8e9eb 48%,#d6d7da);--line:#0000002e;--solid:#17181a;--on:#f6f6f7}}
+*,::before,::after{box-sizing:border-box}*{margin:0}
+html{background:var(--floor);-webkit-text-size-adjust:100%}
+body{min-height:100vh;background:var(--wall) no-repeat;color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 max(20px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+header,main{max-width:760px;margin-inline:auto}
+a{color:inherit;text-underline-offset:.2em}
+h1,.wide{font-stretch:expanded;font-weight:700;line-height:1.12;text-wrap:balance}
+:focus-visible{outline:3px solid;outline-offset:3px}
+
+.pick{position:absolute;opacity:0;width:1px;height:1px;top:0;left:0}
+#tr:checked~* .en,#en:checked~* .tr{display:none}
+header{display:flex;align-items:center;justify-content:space-between;padding-top:max(10px,env(safe-area-inset-top))}
+header .wide{font-size:20px;text-decoration:none;padding:11px 0}
+.lang{display:flex;gap:4px;margin-right:-10px}
+.lang label{display:flex;align-items:center;min-height:44px;padding:0 10px;font-size:15px;color:var(--quiet);cursor:pointer}
+#en:checked~header [for=en],#tr:checked~header [for=tr]{color:var(--ink);font-weight:600;text-decoration:underline 2px;text-underline-offset:.35em}
+#en:focus-visible~header [for=en],#tr:focus-visible~header [for=tr]{outline:3px solid;outline-offset:-4px;border-radius:12px}
+
+/* The ring of the game, and the beam on its way out through the edge of the screen. */
+.past{position:relative;height:148px;margin:30px calc(-1*max(20px,env(safe-area-inset-right))) 0 max(0px,50% - 380px)}
+.past::before{content:"";position:absolute;width:148px;height:148px;border:5px solid var(--ink);border-radius:50%}
+.past::after{content:"";position:absolute;left:92px;right:0;top:71px;height:7px;border-radius:7px 0 0 7px;background:#ff6b42}
+h1{font-size:clamp(28px,7.4vw,40px);margin-top:26px}
+p{margin-top:12px;max-width:34em;color:var(--quiet)}
+p b{color:var(--ink)}
+.ways{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;margin-top:22px}
+.main{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 22px;border-radius:12px;background:var(--solid);color:var(--on);font-weight:600;text-decoration:none}
+.help{display:inline-flex;align-items:center;min-height:52px}
+
+@media (min-width:700px) and (max-height:500px){
+.past{height:104px;margin-top:6px}
+.past::before{width:104px;height:104px}
+.past::after{left:64px;top:49px}
+h1{margin-top:18px;font-size:32px}
+.ways{margin-top:14px}
+}
+</style>
+</head>
+<body>
+<input class="pick" type="radio" name="lang" id="en" autocomplete="off" checked><input class="pick" type="radio" name="lang" id="tr" autocomplete="off">
+<script>
+!function(d){
+  var ok=/^(en|tr)$/,t=d.querySelector('title'),names={en:t.textContent,tr:t.dataset.tr},asked=location.hash.slice(1);
+  function show(l){d.getElementById(l).checked=true;d.documentElement.lang=l;d.title=names[l]}
+  var own=(navigator.languages||[navigator.language||'en']).map(function(x){return x.slice(0,2).toLowerCase()}).filter(function(x){return ok.test(x)})[0];
+  show(ok.test(asked)?asked:own||'en');
+  ['en','tr'].forEach(function(l){d.getElementById(l).onchange=function(){show(l);history.replaceState(null,'','#'+l)}});
+}(document)
+</script>
+<header>
+  <a class="wide en" href="/#en">Riposta</a><a class="wide tr" lang="tr" href="/#tr">Riposta</a>
+  <div class="lang"><label for="en" lang="en">English</label><label for="tr" lang="tr">Türkçe</label></div>
+</header>
+<div class="past" aria-hidden="true"></div>
+<main>
+  <div class="en">
+    <h1>This one went past you.</h1>
+    <p>There is no page at this address. If you were on your way to a friend’s room, open the game, tap <b>Join</b> and type their four digits.</p>
+    <div class="ways"><a class="main" href="/#en">To the game’s page</a><a class="help" href="/support.html#en">Help and contact</a></div>
+  </div>
+  <div class="tr" lang="tr">
+    <h1>Bu seni geçti.</h1>
+    <p>Bu adreste bir sayfa yok. Arkadaşının odasına gidiyorsan oyunu aç, <b>Katıl</b>’a bas ve onun dört rakamını yaz.</p>
+    <div class="ways"><a class="main" href="/#tr">Oyunun sayfası</a><a class="help" href="/support.html#tr">Yardım ve iletişim</a></div>
+  </div>
+</main>
+</body>
+</html>

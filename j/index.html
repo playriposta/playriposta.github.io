@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Riposta</title>
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:title" content="Riposta: join the room">
+<meta property="og:description" content="Everybody has to be in the same place, each with their own iPhone.">
+<meta property="og:image" content="https://playriposta.github.io/link.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6851909311">
+<meta name="theme-color" content="#3c3c3f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f6f7" media="(prefers-color-scheme: light)">
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark light;--ink:#f0f2f5;--quiet:#bfc2c9;--floor:#19191b;--wall:radial-gradient(130% 640px at 28% -80px,#4a4a4d,#2c2c2f 48%,#19191b);--line:#ffffff2e;--solid:#f0f2f5;--on:#0d0d0e;--raised:#ffffff1f}
+@media (prefers-color-scheme:light){:root{--ink:#17181a;--quiet:#4b4f57;--floor:#d6d7da;--wall:radial-gradient(130% 640px at 28% -80px,#fcfcfc,#e8e9eb 48%,#d6d7da);--line:#0000002e;--solid:#17181a;--on:#f6f6f7;--raised:#ffffffb8}}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{background:var(--floor);-webkit-text-size-adjust:100%}
+body{min-height:100vh;background:var(--wall) no-repeat;color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+header,main{max-width:760px;margin-inline:auto}
+a{color:inherit;text-underline-offset:.2em}
+h1,.wide{font-stretch:expanded;font-weight:700;line-height:1.12;text-wrap:balance}
+:focus-visible{outline:3px solid;outline-offset:3px}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:max(10px,env(safe-area-inset-top))}
+header .wide{font-size:20px;text-decoration:none;padding:11px 0}
+/* Only the script can change the language. */
+select{display:none;min-height:44px;max-width:72%;padding:0 10px;border:0;border-radius:12px;background:var(--raised);color:inherit;font:inherit;font-size:16px}
+.js select,.has select{display:block}
+
+main{padding-top:14px}
+h1{font-size:clamp(27px,7.2vw,34px)}
+.place{margin-top:10px;font-weight:600}
+.code{margin-top:18px}
+.code p{font-size:14px;color:var(--quiet);margin-bottom:6px}
+.digits{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.digits b{display:grid;place-items:center;height:92px;border-radius:12px;background:var(--raised);font-size:54px;font-stretch:expanded;font-variant-numeric:tabular-nums;line-height:1}
+.beam{height:5px;margin-top:10px;border-radius:5px;background:#ff6b42}
+.go{display:grid;gap:10px;margin-top:18px}
+.go a{display:flex;align-items:center;justify-content:center;min-height:54px;padding:10px 18px;border-radius:12px;font-weight:600;text-align:center;text-wrap:balance;text-decoration:none}
+.main{background:var(--solid);color:var(--on)}
+.second{background:var(--raised);box-shadow:inset 0 0 0 1px var(--line)}
+.help{margin-top:18px;font-size:15px;color:var(--quiet)}
+:lang(ur) body{font-size:19px;line-height:1.9}:lang(ur) h1{line-height:1.6}:lang(ur) .code p,:lang(ur) .help{font-size:17px} /* its letters are small and stand high */
+:lang(ja) h1{word-break:auto-phrase}
+.help p+p{margin-top:8px}
+.help b{color:var(--ink);white-space:nowrap}
+p{text-wrap:balance}
+:lang(ko){word-break:keep-all}
+.none{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--raised)}
+
+/* Three cases: a code in the address, an address without one, and no JavaScript to read it with. */
+.code,.bad,.js .plain,.has .plain{display:none}
+.js .bad,.has .code{display:block}
+
+/* The beam arrives once, as fast as the first flight in the game, and lights the digits. */
+@media (prefers-reduced-motion:no-preference){
+.has .beam{transform-origin:left;animation:come 1.15s linear .25s both}
+.has .digits b{animation:light .3s ease-out both}
+.has .digits b:nth-child(1){animation-delay:.4s}.has .digits b:nth-child(2){animation-delay:.69s}.has .digits b:nth-child(3){animation-delay:.98s}.has .digits b:nth-child(4){animation-delay:1.26s}
+}
+@keyframes come{from{transform:scaleX(0)}}
+@keyframes light{from{opacity:.35}}
+
+@media (min-width:700px){
+main{padding-top:4px}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.code{margin-top:12px}.go{margin-top:14px}
+}
+@media (min-width:700px) and (min-height:600px){main{padding-top:56px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="wide" href="/">Riposta</a>
+  <select aria-label="Language"><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="ca" lang="ca">Català</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="en" lang="en">English</option><option value="es" lang="es">Español (España)</option><option value="es-419" lang="es-419">Español (Latinoamérica)</option><option value="fr" lang="fr">Français</option><option value="fr-CA" lang="fr-CA">Français (Canada)</option><option value="hr" lang="hr">Hrvatski</option><option value="it" lang="it">Italiano</option><option value="hu" lang="hu">Magyar</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="pl" lang="pl">Polski</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="pt-PT" lang="pt-PT">Português (Portugal)</option><option value="ro" lang="ro">Română</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="cs" lang="cs">Čeština</option><option value="el" lang="el">Ελληνικά</option><option value="ru" lang="ru">Русский</option><option value="uk" lang="uk">Українська</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="or" lang="or">ଓଡ଼ିଆ</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="th" lang="th">ไทย</option><option value="ja" lang="ja">日本語</option><option value="zh-Hans" lang="zh-Hans">简体中文</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option><option value="ko" lang="ko">한국어</option></select>
+</header>
+
+<main>
+  <div class="sides">
+    <div>
+      <h1 data-t="title">Your friend wants to play a round.</h1>
+      <p class="place" data-t="place">Everybody has to be in the same place, each with their own iPhone.</p>
+      <div class="code">
+        <p data-t="code">Room code</p>
+        <div class="digits" dir="ltr"><b></b><b></b><b></b><b></b></div>
+        <div class="beam"></div>
+      </div>
+      <p class="none bad" data-t="nocode">There is no room code in this link. Your friend has it: four digits, on the screen of the one who opened the room.</p>
+      <p class="none plain">The room code is the four digits at the end of this page’s address.</p>
+    </div>
+    <div>
+      <div class="go">
+        <a class="main" id="open" data-t="open" href="arenaduel://j">Open the game</a>
+        <a class="second" data-t="get" hidden data-live href="https://apps.apple.com/app/id6851909311">Get the game from the App Store</a>
+      </div>
+      <div class="help">
+        <p id="help">Nothing opens? Start the game yourself, tap <b>Join</b> and type <b>the four digits</b>. If it is not on this iPhone yet, get it first.</p>
+        <p data-t="system">The game runs on iPhones with iOS 18 or later.</p>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+!function(d){
+  var T={"en":{"title":"Your friend wants to play a round.","place":"Everybody has to be in the same place, each with their own iPhone.","code":"Room code","nocode":"There is no room code in this link. Your friend has it: four digits, on the screen of the one who opened the room.","open":"Open the game","get":"Get the game from the App Store","help":"Nothing opens? Start the game yourself, tap {join} and type {code}. If it is not on this iPhone yet, get it first.","system":"The game runs on iPhones with iOS 18 or later.","join":"Join"},
+"ar":{"title":"صديقك يدعوك إلى جولة.","place":"على الجميع أن يكونوا في المكان نفسه، ومع كل واحد iPhone خاص به.","code":"رمز الغرفة","nocode":"لا يوجد رمز غرفة في هذا الرابط. الرمز عند صديقك: أربعة أرقام على شاشة من فتح الغرفة.","open":"فتح اللعبة","get":"الحصول على اللعبة من App Store","help":"لم تُفتح اللعبة؟ افتحها بنفسك، ثم اضغط {join} واكتب {code}. وإن لم تكن موجودة على هذا الـ iPhone بعد، فاحصل عليها أولًا.","system":"تعمل اللعبة على أجهزة iPhone بنظام iOS 18 أو أحدث.","join":"انضمام"},
+"bn":{"title":"আপনার বন্ধু এক রাউন্ড খেলতে চান।","place":"সবাইকে একই জায়গায় থাকতে হবে, যার যার নিজের iPhone নিয়ে।","code":"রুম কোড","nocode":"এই লিংকে রুম কোড নেই। সেটা আপনার বন্ধুর কাছে আছে: যিনি রুম খুলেছেন, তাঁর স্ক্রিনে চারটি অঙ্ক।","open":"গেমটা খুলুন","get":"App Store থেকে গেমটা নিন","help":"কিছুই খুলছে না? গেমটা নিজে খুলুন, {join} চাপুন আর {code} লিখুন। এই iPhone-এ গেমটা না থাকলে আগে ডাউনলোড করে নিন।","system":"গেমটা iOS 18 বা তার পরের সংস্করণের iPhone-এ চলে।","join":"যোগ দিন"},
+"ca":{"title":"Un amic vol fer una partida amb tu.","place":"Tothom ha d’estar al mateix lloc, cadascú amb el seu iPhone.","code":"Codi de la sala","nocode":"Aquest enllaç no porta cap codi de sala. El té el teu amic: quatre xifres, a la pantalla de qui ha obert la sala.","open":"Obre el joc","get":"Descarrega el joc de l’App Store","help":"No s’obre res? Obre tu el joc, toca «{join}» i escriu {code}. Si encara no és en aquest iPhone, descarrega’l primer.","system":"El joc funciona en iPhone amb iOS 18 o posterior.","join":"Uneix-te"},
+"cs":{"title":"Kamarád tě zve do hry.","place":"Všichni musí být na jednom místě, každý s vlastním iPhonem.","code":"Kód místnosti","nocode":"V tomto odkazu není kód místnosti. Má ho tvůj kamarád: čtyři číslice na obrazovce toho, kdo místnost vytvořil.","open":"Otevřít hru","get":"Stáhnout hru z App Storu","help":"Nic se neotevřelo? Spusť hru ručně, klepni na „{join}“ a zadej {code}. Pokud ji na tomhle iPhonu ještě nemáš, nejdřív si ji stáhni.","system":"Hra běží na iPhonech s iOS 18 nebo novějším.","join":"Připojit se"},
+"da":{"title":"En ven vil gerne spille en runde med dig.","place":"Alle skal være samme sted, hver med sin egen iPhone.","code":"Rumkode","nocode":"Der er ingen rumkode i dette link. Den står på skærmen hos den, der åbnede rummet: fire cifre.","open":"Åbn spillet","get":"Hent spillet i App Store","help":"Sker der ikke noget? Start spillet selv, tryk på {join}, og tast {code}. Er det ikke på denne iPhone endnu, så hent det først.","system":"Spillet kører på iPhone med iOS 18 eller nyere.","join":"Deltag"},
+"de":{"title":"Jemand möchte eine Runde mit dir spielen.","place":"Alle müssen am selben Ort sein, jeweils mit einem eigenen iPhone.","code":"Raumcode","nocode":"In diesem Link steckt kein Raumcode. Du findest ihn auf dem Bildschirm der Person, die den Raum geöffnet hat: vier Ziffern.","open":"Spiel öffnen","get":"Spiel im App Store laden","help":"Nichts passiert? Starte das Spiel selbst, tippe auf „{join}“ und gib {code} ein. Falls es noch nicht auf diesem iPhone ist, lade es zuerst.","system":"Das Spiel läuft auf iPhones mit iOS 18 oder neuer.","join":"Beitreten"},
+"el":{"title":"Ο φίλος σου θέλει να παίξετε έναν γύρο.","place":"Πρέπει να είστε όλοι στον ίδιο χώρο, ο καθένας με το δικό του iPhone.","code":"Κωδικός δωματίου","nocode":"Αυτός ο σύνδεσμος δεν έχει κωδικό δωματίου. Τον έχει ο φίλος σου: τέσσερα ψηφία, στην οθόνη όποιου άνοιξε το δωμάτιο.","open":"Άνοιγμα παιχνιδιού","get":"Λήψη του παιχνιδιού από το App Store","help":"Δεν ανοίγει τίποτα; Άνοιξε εσύ το παιχνίδι, πάτα «{join}» και γράψε {code}. Αν δεν το έχεις ακόμα σε αυτό το iPhone, κατέβασέ το πρώτα.","system":"Το παιχνίδι τρέχει σε iPhone με iOS 18 ή νεότερο.","join":"Είσοδος"},
+"es":{"title":"Tu amigo quiere jugar una partida contigo.","place":"Todos tenéis que estar en el mismo sitio, cada uno con su iPhone.","code":"Código de sala","nocode":"Este enlace no trae ningún código de sala. El código lo tiene tu amigo: cuatro dígitos en la pantalla de quien abrió la sala.","open":"Abrir el juego","get":"Descargar el juego en App Store","help":"¿No se abre nada? Abre tú el juego, toca «{join}» y escribe {code}. Si aún no lo tienes en este iPhone, descárgalo primero.","system":"El juego funciona en iPhone con iOS 18 o posterior.","join":"Unirse"},
+"es-419":{"title":"Tu amigo quiere jugar una partida contigo.","place":"Todos tienen que estar en el mismo lugar, cada uno con su iPhone.","code":"Código de sala","nocode":"Este enlace no tiene código de sala. El código lo tiene tu amigo: cuatro dígitos en la pantalla de quien abrió la sala.","open":"Abrir el juego","get":"Descargar el juego en App Store","help":"¿No se abre? Abre tú el juego, toca “{join}” y escribe {code}. Si todavía no lo tienes en este iPhone, descárgalo primero.","system":"El juego funciona en iPhone con iOS 18 o posterior.","join":"Unirse"},
+"fi":{"title":"Kaverisi haluaa pelata erän kanssasi.","place":"Kaikkien on oltava samassa paikassa, kullakin oma iPhone.","code":"Huoneen koodi","nocode":"Tässä linkissä ei ole huoneen koodia. Se on kaverillasi: neljä numeroa huoneen avanneen pelaajan näytöllä.","open":"Avaa peli","get":"Lataa peli App Storesta","help":"Eikö peli aukea? Käynnistä se itse, napauta ”{join}” ja kirjoita {code}. Jos peliä ei ole vielä tässä iPhonessa, lataa se ensin.","system":"Peli toimii iPhoneilla, joissa on iOS 18 tai uudempi.","join":"Liity"},
+"fr":{"title":"Un ami veut faire une partie avec toi.","place":"Tout le monde doit être au même endroit, chacun avec son iPhone.","code":"Code de la salle","nocode":"Ce lien ne contient pas de code de salle. Demande-le à ton ami : quatre chiffres, sur l’écran de la personne qui a ouvert la salle.","open":"Ouvrir le jeu","get":"Télécharger le jeu sur l’App Store","help":"Rien ne s’ouvre ? Lance le jeu toi-même, appuie sur « {join} » et saisis {code}. S’il n’est pas encore sur cet iPhone, télécharge-le d’abord.","system":"Le jeu fonctionne sur iPhone avec iOS 18 ou version ultérieure.","join":"Rejoindre"},
+"fr-CA":{"title":"Un ami veut jouer une partie avec toi.","place":"Tout le monde doit être au même endroit, chacun avec son iPhone.","code":"Code de la salle","nocode":"Ce lien ne contient pas de code de salle. Demande-le à ton ami : quatre chiffres, sur l’écran de la personne qui a ouvert la salle.","open":"Ouvrir le jeu","get":"Obtenir le jeu dans l’App Store","help":"Rien ne s’ouvre? Lance le jeu toi-même, appuie sur « {join} » et entre {code}. S’il n’est pas encore sur cet iPhone, installe-le d’abord.","system":"Le jeu fonctionne sur les iPhone dotés d’iOS 18 ou d’une version ultérieure.","join":"Rejoindre"},
+"gu":{"title":"તમારા મિત્રને એક રાઉન્ડ રમવો છે.","place":"બધા એક જ જગ્યાએ હોવા જોઈએ, દરેક પાસે પોતાનો iPhone.","code":"રૂમ કોડ","nocode":"આ લિંકમાં રૂમ કોડ નથી. તે તમારા મિત્ર પાસે છે: રૂમ બનાવનારની સ્ક્રીન પર ચાર અંક.","open":"ગેમ ખોલો","get":"App Store માંથી ગેમ મેળવો","help":"કંઈ ખૂલ્યું નહીં? ગેમ જાતે ખોલો, {join} દબાવો અને {code} લખો. આ iPhone પર ગેમ ન હોય તો પહેલાં તે ડાઉનલોડ કરો.","system":"આ ગેમ iOS 18 કે તેથી નવા વર્ઝનવાળા iPhone પર ચાલે છે.","join":"જોડાઓ"},
+"he":{"title":"חבר מזמין אתכם לשחק סיבוב.","place":"כולם צריכים להיות באותו מקום, כל אחד עם iPhone משלו.","code":"קוד החדר","nocode":"אין קוד חדר בקישור הזה. הקוד אצל החבר: ארבע ספרות, במסך של מי שפתח את החדר.","open":"פתיחת המשחק","get":"להורדת המשחק מ־App Store","help":"שום דבר לא נפתח? הפעילו את המשחק בעצמכם, לחצו על {join} והקלידו {code}. אם הוא עדיין לא ב־iPhone הזה, הורידו אותו קודם.","system":"המשחק פועל על iPhone עם iOS 18 ומעלה.","join":"הצטרפות"},
+"hi":{"title":"दोस्त ने आपको एक राउंड खेलने के लिए बुलाया है।","place":"सबको एक ही जगह होना चाहिए, हर किसी के पास अपना iPhone।","code":"रूम कोड","nocode":"इस लिंक में रूम कोड नहीं है। वह आपके दोस्त के पास है: रूम बनाने वाले की स्क्रीन पर चार अंक।","open":"गेम खोलें","get":"App Store से गेम पाएँ","help":"कुछ नहीं खुला? गेम खुद खोलें, {join} दबाएँ और {code} डालें। इस iPhone पर गेम न हो तो पहले उसे डाउनलोड करें।","system":"यह गेम iOS 18 या उससे नए वर्ज़न वाले iPhone पर चलता है।","join":"जुड़ें"},
+"hr":{"title":"Prijatelj želi odigrati rundu s tobom.","place":"Svi moraju biti na istom mjestu, svatko sa svojim iPhoneom.","code":"Kôd sobe","nocode":"U ovoj poveznici nema koda sobe. Ima ga tvoj prijatelj: četiri znamenke na zaslonu onoga tko je otvorio sobu.","open":"Otvori igru","get":"Preuzmi igru iz App Storea","help":"Ništa se ne otvara? Pokreni igru ručno, dodirni „{join}” i upiši {code}. Ako je još nemaš na ovom iPhoneu, prvo je preuzmi.","system":"Igra radi na iPhoneima sa sustavom iOS 18 ili novijim.","join":"Pridruži se"},
+"hu":{"title":"A barátod játszana veled egy menetet.","place":"Mindenkinek egy helyen kell lennie, a saját iPhone-jával.","code":"Szobakód","nocode":"Ebben a linkben nincs szobakód. A barátodnál van: négy számjegy annak a képernyőjén, aki megnyitotta a szobát.","open":"Játék megnyitása","get":"Játék letöltése az App Store-ból","help":"Nem nyílik meg semmi? Indítsd el kézzel a játékot, koppints a „{join}” gombra, és írd be: {code}. Ha még nincs meg ezen az iPhone-on, előbb töltsd le.","system":"A játék iOS 18 vagy újabb rendszerű iPhone-okon fut.","join":"Csatlakozás"},
+"id":{"title":"Temanmu mengajakmu main satu ronde.","place":"Semua harus berada di tempat yang sama, masing-masing dengan iPhone sendiri.","code":"Kode room","nocode":"Tautan ini tidak berisi kode room. Temanmu punya kodenya: empat angka di layar orang yang membuka room.","open":"Buka game","get":"Unduh game dari App Store","help":"Tidak terbuka? Buka gamenya sendiri, ketuk {join}, lalu ketik {code}. Kalau belum ada di iPhone ini, unduh dulu.","system":"Game ini berjalan di iPhone dengan iOS 18 atau lebih baru.","join":"Gabung"},
+"it":{"title":"Un amico vuole fare una partita con te.","place":"Dovete essere tutti nello stesso posto, ognuno con il proprio iPhone.","code":"Codice della stanza","nocode":"In questo link non c’è nessun codice. Ce l’ha il tuo amico: quattro cifre, sullo schermo di chi ha aperto la stanza.","open":"Apri il gioco","get":"Scarica il gioco dall’App Store","help":"Non si apre niente? Avvia tu il gioco, tocca «{join}» e scrivi {code}. Se non è ancora su questo iPhone, scaricalo prima.","system":"Il gioco funziona su iPhone con iOS 18 o versioni successive.","join":"Unisciti"},
+"ja":{"title":"友だちから対戦のお誘いです。","place":"全員が同じ場所に集まり、各自のiPhoneで遊びます。","code":"ルームコード","nocode":"このリンクにはルームコードがありません。友だちに聞いてみてください。コードは、ルームを作った人の画面に出ている4桁の数字です。","open":"ゲームを開く","get":"App Storeでゲームを入手","help":"開かない場合は、ゲームを起動して「{join}」をタップし、{code}を入力してください。このiPhoneにまだゲームがない場合は、先に入手してください。","system":"iOS 18以降のiPhoneで遊べます。","join":"参加する"},
+"kn":{"title":"ನಿಮ್ಮ ಸ್ನೇಹಿತರು ಒಂದು ರೌಂಡ್ ಆಡಲು ಬಯಸುತ್ತಿದ್ದಾರೆ.","place":"ಎಲ್ಲರೂ ಒಂದೇ ಸ್ಥಳದಲ್ಲಿ ಇರಬೇಕು, ಪ್ರತಿಯೊಬ್ಬರ ಬಳಿ ತಮ್ಮದೇ iPhone ಇರಬೇಕು.","code":"ರೂಮ್ ಕೋಡ್","nocode":"ಈ ಲಿಂಕ್‌ನಲ್ಲಿ ರೂಮ್ ಕೋಡ್ ಇಲ್ಲ. ಅದು ನಿಮ್ಮ ಸ್ನೇಹಿತರ ಬಳಿ ಇದೆ: ರೂಮ್ ತೆರೆದವರ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ಕಾಣುವ ನಾಲ್ಕು ಅಂಕೆಗಳು.","open":"ಗೇಮ್ ತೆರೆಯಿರಿ","get":"App Storeನಿಂದ ಗೇಮ್ ಪಡೆಯಿರಿ","help":"ಏನೂ ತೆರೆಯುತ್ತಿಲ್ಲವೇ? ಗೇಮ್ ಅನ್ನು ನೀವೇ ತೆರೆದು “{join}” ಒತ್ತಿ {code} ಟೈಪ್ ಮಾಡಿ. ಈ iPhoneನಲ್ಲಿ ಗೇಮ್ ಇನ್ನೂ ಇಲ್ಲದಿದ್ದರೆ ಮೊದಲು ಅದನ್ನು ಪಡೆಯಿರಿ.","system":"ಈ ಗೇಮ್ iOS 18 ಅಥವಾ ನಂತರದ ಆವೃತ್ತಿ ಇರುವ iPhoneಗಳಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ.","join":"ಸೇರಿಕೊಳ್ಳಿ"},
+"ko":{"title":"친구가 한 판 하자고 해요.","place":"모두 같은 장소에 있어야 하고, 각자 자기 iPhone이 필요해요.","code":"방 코드","nocode":"이 링크에는 방 코드가 없어요. 친구에게 물어보세요. 방장의 화면에 보이는 네 자리 숫자예요.","open":"게임 열기","get":"App Store에서 게임 받기","help":"열리지 않나요? 게임을 직접 실행한 뒤 ‘{join}’ 버튼을 탭하고 방 코드({code})를 입력하세요. 이 iPhone에 아직 게임이 없다면 먼저 받으세요.","system":"iOS 18 이상이 설치된 iPhone에서 할 수 있어요.","join":"참가하기"},
+"ml":{"title":"നിങ്ങളുടെ സുഹൃത്ത് ഒരു റൗണ്ട് കളിക്കാൻ വിളിക്കുന്നു.","place":"എല്ലാവരും ഒരേ സ്ഥലത്ത് ഉണ്ടാകണം, ഓരോരുത്തർക്കും സ്വന്തം iPhone വേണം.","code":"റൂം കോഡ്","nocode":"ഈ ലിങ്കിൽ റൂം കോഡ് ഇല്ല. അത് നിങ്ങളുടെ സുഹൃത്തിന്റെ പക്കലുണ്ട്: റൂം തുറന്നയാളുടെ സ്ക്രീനിലെ നാല് അക്കങ്ങൾ.","open":"ഗെയിം തുറക്കൂ","get":"App Store-ൽ നിന്ന് ഗെയിം നേടൂ","help":"ഒന്നും തുറക്കുന്നില്ലേ? ഗെയിം നിങ്ങൾ തന്നെ തുറന്ന് “{join}” അമർത്തി {code} ടൈപ്പ് ചെയ്യൂ. ഈ iPhone-ൽ ഗെയിം ഇതുവരെ ഇല്ലെങ്കിൽ ആദ്യം അത് നേടൂ.","system":"iOS 18 അല്ലെങ്കിൽ അതിനുശേഷമുള്ള പതിപ്പുള്ള iPhone-കളിൽ ഈ ഗെയിം പ്രവർത്തിക്കും.","join":"ചേരൂ"},
+"mr":{"title":"तुमच्या मित्राला एक राउंड खेळायचा आहे.","place":"सगळ्यांनी एकाच ठिकाणी असावे, प्रत्येकाकडे स्वतःचा iPhone.","code":"रूम कोड","nocode":"या लिंकमध्ये रूम कोड नाही. तो तुमच्या मित्राकडे आहे: रूम तयार करणाऱ्याच्या स्क्रीनवर चार अंक.","open":"गेम उघडा","get":"App Store मधून गेम मिळवा","help":"काहीच उघडले नाही? गेम स्वतः उघडा, {join} दाबा आणि {code} टाका. या iPhone वर गेम नसेल तर आधी तो डाउनलोड करा.","system":"हा गेम iOS 18 किंवा नंतरच्या आवृत्तीच्या iPhone वर चालतो.","join":"सामील व्हा"},
+"ms":{"title":"Kawan anda mengajak anda bermain satu pusingan.","place":"Semua mesti berada di tempat yang sama, masing-masing dengan iPhone sendiri.","code":"Kod bilik","nocode":"Tiada kod bilik dalam pautan ini. Kawan anda ada kodnya: empat digit pada skrin orang yang membuka bilik.","open":"Buka permainan","get":"Dapatkan permainan di App Store","help":"Tidak terbuka? Buka sendiri permainan itu, ketik {join} dan taip {code}. Jika belum ada pada iPhone ini, dapatkannya dahulu.","system":"Permainan ini berjalan pada iPhone dengan iOS 18 atau lebih baharu.","join":"Sertai"},
+"nb":{"title":"En venn vil spille en runde med deg.","place":"Alle må være på samme sted, hver med sin egen iPhone.","code":"Romkode","nocode":"Det er ingen romkode i denne lenken. Den står på skjermen til den som åpnet rommet: fire sifre.","open":"Åpne spillet","get":"Hent spillet i App Store","help":"Skjer det ingenting? Start spillet selv, trykk på {join}, og skriv inn {code}. Er det ikke på denne iPhonen ennå, må du hente det først.","system":"Spillet fungerer på iPhone med iOS 18 eller nyere.","join":"Bli med"},
+"nl":{"title":"Iemand wil een potje met je spelen.","place":"Iedereen moet op dezelfde plek zijn, ieder met een eigen iPhone.","code":"Kamercode","nocode":"In deze link zit geen kamercode. Die staat op het scherm van wie de kamer heeft geopend: vier cijfers.","open":"Open het spel","get":"Download het spel in de App Store","help":"Gebeurt er niets? Start het spel zelf, tik op {join} en typ {code}. Staat het nog niet op deze iPhone, download het dan eerst.","system":"Het spel draait op iPhones met iOS 18 of nieuwer.","join":"Doe mee"},
+"or":{"title":"ଆପଣଙ୍କ ବନ୍ଧୁ ଗୋଟିଏ ରାଉଣ୍ଡ ଖେଳିବାକୁ ଚାହୁଁଛନ୍ତି।","place":"ସମସ୍ତେ ଗୋଟିଏ ଜାଗାରେ ରହିବା ଦରକାର, ନିଜ ନିଜ iPhone ସହ।","code":"ରୁମ୍ କୋଡ୍","nocode":"ଏହି ଲିଙ୍କ୍‌ରେ ରୁମ୍ କୋଡ୍ ନାହିଁ। ଏହା ଆପଣଙ୍କ ବନ୍ଧୁଙ୍କ ପାଖରେ ଅଛି: ରୁମ୍ ଖୋଲିଥିବା ବ୍ୟକ୍ତିଙ୍କ ସ୍କ୍ରିନ୍‌ରେ ଚାରୋଟି ଅଙ୍କ।","open":"ଗେମ୍ ଖୋଲନ୍ତୁ","get":"App Store ରୁ ଗେମ୍ ଡାଉନ୍‌ଲୋଡ୍ କରନ୍ତୁ","help":"କିଛି ଖୋଲୁନି? ନିଜେ ଗେମ୍ ଖୋଲି “{join}” ଟିପନ୍ତୁ ଓ {code} ଲେଖନ୍ତୁ। ଏହି iPhone ରେ ଗେମ୍ ନଥିଲେ ପ୍ରଥମେ ଡାଉନ୍‌ଲୋଡ୍ କରନ୍ତୁ।","system":"ଏହି ଗେମ୍ iOS 18 କିମ୍ବା ତା’ଠାରୁ ନୂଆ iOS ଥିବା iPhone ରେ ଚାଲେ।","join":"ଯୋଗ ଦିଅନ୍ତୁ"},
+"pa":{"title":"ਦੋਸਤ ਨੇ ਤੁਹਾਨੂੰ ਇੱਕ ਰਾਊਂਡ ਖੇਡਣ ਲਈ ਸੱਦਿਆ ਹੈ।","place":"ਸਾਰਿਆਂ ਨੂੰ ਇੱਕੋ ਥਾਂ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ, ਹਰ ਕਿਸੇ ਕੋਲ ਆਪਣਾ iPhone।","code":"ਰੂਮ ਕੋਡ","nocode":"ਇਸ ਲਿੰਕ ਵਿੱਚ ਰੂਮ ਕੋਡ ਨਹੀਂ ਹੈ। ਉਹ ਤੁਹਾਡੇ ਦੋਸਤ ਕੋਲ ਹੈ: ਰੂਮ ਬਣਾਉਣ ਵਾਲੇ ਦੀ ਸਕ੍ਰੀਨ ’ਤੇ ਚਾਰ ਅੰਕ।","open":"ਗੇਮ ਖੋਲ੍ਹੋ","get":"App Store ਤੋਂ ਗੇਮ ਲਓ","help":"ਕੁਝ ਨਹੀਂ ਖੁੱਲ੍ਹਿਆ? ਗੇਮ ਆਪ ਖੋਲ੍ਹੋ, {join} ਦਬਾਓ ਤੇ {code} ਪਾਓ। ਇਸ iPhone ’ਤੇ ਗੇਮ ਨਾ ਹੋਵੇ ਤਾਂ ਪਹਿਲਾਂ ਡਾਊਨਲੋਡ ਕਰੋ।","system":"ਇਹ ਗੇਮ iOS 18 ਜਾਂ ਉਸ ਤੋਂ ਨਵੇਂ ਵਰਜਨ ਵਾਲੇ iPhone ’ਤੇ ਚੱਲਦੀ ਹੈ।","join":"ਜੁੜੋ"},
+"pl":{"title":"Znajomy zaprasza cię na rundę.","place":"Wszyscy muszą być w jednym miejscu, każdy z własnym iPhone’em.","code":"Kod pokoju","nocode":"W tym linku nie ma kodu pokoju. Ma go twój znajomy: cztery cyfry na ekranie osoby, która utworzyła pokój.","open":"Otwórz grę","get":"Pobierz grę z App Store","help":"Nic się nie otwiera? Uruchom grę samodzielnie, wybierz „{join}” i wpisz {code}. Jeśli nie ma jej jeszcze na tym iPhonie, najpierw ją pobierz.","system":"Gra działa na iPhone’ach z iOS 18 lub nowszym.","join":"Dołącz"},
+"pt-BR":{"title":"Seu amigo quer jogar uma partida com você.","place":"Todos precisam estar no mesmo lugar, cada um com o próprio iPhone.","code":"Código da sala","nocode":"Este link não tem código de sala. Seu amigo tem o código: quatro dígitos na tela de quem abriu a sala.","open":"Abrir o jogo","get":"Baixar o jogo na App Store","help":"Não abriu nada? Abra o jogo direto no iPhone, toque em “{join}” e digite {code}. Se ele ainda não estiver neste iPhone, baixe primeiro.","system":"O jogo funciona em iPhones com iOS 18 ou posterior.","join":"Entrar"},
+"pt-PT":{"title":"O teu amigo quer jogar uma partida contigo.","place":"Têm de estar todos no mesmo sítio, cada um com o seu iPhone.","code":"Código da sala","nocode":"Este link não tem código de sala. Quem o tem é o teu amigo: são quatro dígitos, no ecrã de quem abriu a sala.","open":"Abrir o jogo","get":"Obter o jogo na App Store","help":"Não abriu nada? Abre tu o jogo, toca em «{join}» e escreve {code}. Se ainda não o tens neste iPhone, descarrega-o primeiro.","system":"O jogo funciona em iPhones com iOS 18 ou posterior.","join":"Entrar"},
+"ro":{"title":"Un prieten vrea să joace o rundă cu tine.","place":"Trebuie să fiți toți în același loc, fiecare cu propriul iPhone.","code":"Codul sălii","nocode":"Acest link nu conține niciun cod de sală. Îl are prietenul tău: patru cifre, pe ecranul persoanei care a deschis sala.","open":"Deschide jocul","get":"Descarcă jocul din App Store","help":"Nu se deschide nimic? Pornește tu jocul, atinge „{join}” și introdu {code}. Dacă nu e încă pe acest iPhone, descarcă-l mai întâi.","system":"Jocul rulează pe iPhone cu iOS 18 sau o versiune ulterioară.","join":"Intră"},
+"ru":{"title":"Друг зовёт сыграть раунд.","place":"Все должны быть в одном месте, у каждого свой iPhone.","code":"Код комнаты","nocode":"В этой ссылке нет кода комнаты. Он есть у твоего друга: четыре цифры на экране того, кто создал комнату.","open":"Открыть игру","get":"Скачать игру в App Store","help":"Ничего не открылось? Запусти игру вручную, нажми «{join}» и введи {code}. Если игры ещё нет на этом iPhone, сначала скачай её.","system":"Игра работает на iPhone с iOS 18 или новее.","join":"Присоединиться"},
+"sk":{"title":"Kamarát ťa pozýva do hry.","place":"Všetci musia byť na jednom mieste, každý s vlastným iPhonom.","code":"Kód miestnosti","nocode":"V tomto odkaze nie je kód miestnosti. Má ho tvoj kamarát: štyri číslice na obrazovke toho, kto miestnosť vytvoril.","open":"Otvoriť hru","get":"Stiahnuť hru z App Storu","help":"Nič sa neotvorilo? Spusti hru ručne, klepni na „{join}“ a zadaj {code}. Ak ju na tomto iPhone ešte nemáš, najprv si ju stiahni.","system":"Hra beží na iPhonoch s iOS 18 alebo novším.","join":"Pripojiť sa"},
+"sl":{"title":"Prijatelj želi odigrati rundo s tabo.","place":"Vsi morajo biti na istem mestu, vsak s svojim iPhonom.","code":"Koda sobe","nocode":"V tej povezavi ni kode sobe. Ima jo tvoj prijatelj: štiri števke na zaslonu tistega, ki je odprl sobo.","open":"Odpri igro","get":"Prenesi igro iz trgovine App Store","help":"Nič se ne odpre? Zaženi igro ročno, tapni »{join}« in vtipkaj {code}. Če je še nimaš v tem iPhonu, jo najprej prenesi.","system":"Igra deluje na iPhonih s sistemom iOS 18 ali novejšim.","join":"Pridruži se"},
+"sv":{"title":"En vän vill spela en runda med dig.","place":"Alla måste vara på samma plats, var och en med sin egen iPhone.","code":"Rumskod","nocode":"Det finns ingen rumskod i den här länken. Den står på skärmen hos den som öppnade rummet: fyra siffror.","open":"Öppna spelet","get":"Hämta spelet i App Store","help":"Händer det inget? Starta spelet själv, tryck på {join} och skriv {code}. Finns det inte på den här iPhonen än får du hämta det först.","system":"Spelet fungerar på iPhone med iOS 18 eller senare.","join":"Gå med"},
+"ta":{"title":"உங்கள் நண்பர் ஒரு ரவுண்ட் விளையாட விரும்புகிறார்.","place":"எல்லோரும் ஒரே இடத்தில் இருக்க வேண்டும், ஒவ்வொருவரிடமும் சொந்த iPhone இருக்க வேண்டும்.","code":"ரூம் குறியீடு","nocode":"இந்த லிங்க்கில் ரூம் குறியீடு இல்லை. அது உங்கள் நண்பரிடம் உள்ளது: ரூமைத் திறந்தவரின் திரையில் உள்ள நான்கு இலக்கங்கள்.","open":"கேமைத் திற","get":"App Store-இல் கேமைப் பதிவிறக்கு","help":"எதுவும் திறக்கவில்லையா? கேமை நீங்களே திறந்து “{join}” தட்டி, {code} என்று உள்ளிடுங்கள். இந்த iPhone-இல் கேம் இல்லையென்றால் முதலில் பதிவிறக்குங்கள்.","system":"இந்தக் கேம் iOS 18 அல்லது அதற்குப் பிந்தைய பதிப்பு உள்ள iPhone-களில் இயங்கும்.","join":"ரூமில் சேர்"},
+"te":{"title":"మీ ఫ్రెండ్ ఒక రౌండ్ ఆడాలనుకుంటున్నారు.","place":"అందరూ ఒకే చోట ఉండాలి, ప్రతి ఒక్కరి దగ్గరా సొంత iPhone ఉండాలి.","code":"రూమ్ కోడ్","nocode":"ఈ లింక్‌లో రూమ్ కోడ్ లేదు. అది మీ ఫ్రెండ్ దగ్గర ఉంది: రూమ్ తెరిచిన వారి స్క్రీన్‌పై కనిపించే నాలుగు అంకెలు.","open":"గేమ్ తెరవండి","get":"App Store నుంచి గేమ్ పొందండి","help":"ఏమీ తెరుచుకోలేదా? గేమ్‌ను మీరే తెరిచి “{join}” నొక్కి {code} టైప్ చేయండి. ఈ iPhoneలో గేమ్ ఇంకా లేకపోతే ముందు దాన్ని పొందండి.","system":"ఈ గేమ్ iOS 18 లేదా ఆపై వెర్షన్ ఉన్న iPhoneలలో పనిచేస్తుంది.","join":"చేరండి"},
+"th":{"title":"เพื่อนชวนเล่นสักรอบ","place":"ทุกคนต้องอยู่ที่เดียวกัน และใช้ iPhone ของตัวเอง","code":"รหัสห้อง","nocode":"ลิงก์นี้ไม่มีรหัสห้อง ถามรหัสจากเพื่อนได้ เป็นเลขสี่หลักบนหน้าจอของคนที่สร้างห้อง","open":"เปิดเกม","get":"ดาวน์โหลดเกมจาก App Store","help":"เกมไม่เปิดใช่ไหม ให้เปิดเกมเอง แตะ “{join}” แล้วใส่รหัส {code} ถ้าใน iPhone เครื่องนี้ยังไม่มีเกม ให้ดาวน์โหลดก่อน","system":"เกมนี้เล่นได้บน iPhone ที่ใช้ iOS 18 ขึ้นไป","join":"เข้าร่วม"},
+"tr":{"title":"Arkadaşın seni oyuna çağırıyor.","place":"Hepiniz aynı yerde olmalısınız, herkes kendi iPhone’uyla.","code":"Oda kodu","nocode":"Bu bağlantıda oda kodu yok. Kod arkadaşında: odayı açanın ekranındaki dört rakam.","open":"Oyunu aç","get":"Oyunu App Store’dan indir","help":"Açılmıyor mu? Oyunu kendin aç, {join}’a bas ve {code} yaz. Bu iPhone’da yoksa önce indir.","system":"Oyun, iOS 18 veya üstü yüklü iPhone’larda çalışır.","join":"Katıl"},
+"uk":{"title":"Друг кличе зіграти раунд.","place":"Усі мають бути в одному місці, у кожного свій iPhone.","code":"Код кімнати","nocode":"У цьому посиланні немає коду кімнати. Він є у твого друга: чотири цифри на екрані того, хто створив кімнату.","open":"Відкрити гру","get":"Завантажити гру з App Store","help":"Нічого не відкрилося? Запусти гру вручну, натисни «{join}» і введи {code}. Якщо гри ще немає на цьому iPhone, спершу завантаж її.","system":"Гра працює на iPhone з iOS 18 або новішою версією.","join":"Приєднатися"},
+"ur":{"title":"ایک دوست نے آپ کو راؤنڈ کھیلنے کے لیے بلایا ہے۔","place":"سب ایک ہی جگہ پر ہوں، ہر ایک کے پاس اپنا iPhone۔","code":"روم کا کوڈ","nocode":"اس لنک میں روم کا کوڈ نہیں ہے۔ کوڈ آپ کے دوست کے پاس ہے: چار ہندسے، اس فون کی اسکرین پر جس پر روم کھلا ہے۔","open":"گیم کھولیں","get":"گیم App Store سے حاصل کریں","help":"کچھ نہیں کھلا؟ گیم خود کھولیں، {join} دبائیں اور {code} ٹائپ کریں۔ اگر گیم اس iPhone پر ابھی نہیں ہے تو پہلے اسے حاصل کریں۔","system":"یہ گیم iOS 18 یا اس کے بعد کے ورژن والے iPhone پر چلتی ہے۔","join":"شامل ہوں"},
+"vi":{"title":"Một người bạn rủ bạn chơi một ván.","place":"Mọi người phải ở cùng một chỗ, mỗi người một chiếc iPhone.","code":"Mã phòng","nocode":"Liên kết này không có mã phòng. Hãy hỏi bạn bè: mã là bốn chữ số trên màn hình của người tạo phòng.","open":"Mở trò chơi","get":"Tải trò chơi từ App Store","help":"Không mở được? Hãy tự mở trò chơi, chạm “{join}” rồi nhập {code}. Nếu iPhone này chưa có trò chơi, hãy tải về trước.","system":"Trò chơi chạy trên iPhone dùng iOS 18 trở lên.","join":"Tham gia"},
+"zh-Hans":{"title":"你的朋友想和你玩一局。","place":"大家要在同一个地方，每人用自己的iPhone。","code":"房间码","nocode":"这个链接里没有房间码。问问你的朋友：四位数字，就显示在房主的屏幕上。","open":"打开游戏","get":"前往App Store获取游戏","help":"没有打开？请自己启动游戏，点“{join}”并输入{code}。如果这部iPhone上还没安装，请先获取。","system":"本游戏适用于运行iOS 18或更高版本的iPhone。","join":"加入"},
+"zh-Hant":{"title":"你的朋友想和你玩一局。","place":"大家要在同一個地方，每人用自己的iPhone。","code":"房號","nocode":"這個連結裡沒有房號。問問你的朋友：四位數字，就顯示在房主的螢幕上。","open":"打開遊戲","get":"前往App Store取得遊戲","help":"沒有打開嗎？請自己開啟遊戲，按「{join}」並輸入{code}。如果這支iPhone上還沒安裝，請先取得。","system":"本遊戲適用於執行iOS 18或以上版本的iPhone。","join":"加入"}};
+  var RTL=["ar", "he", "ur"],pick=d.querySelector('select'),root=d.documentElement;
+  var c=(/[?&]c=([^&]*)/.exec(location.search)||[])[1],good=/^[0-9]{4}$/.test(c);
+  root.className=good?'has':'js';
+  if(good){
+    d.querySelectorAll('.digits b').forEach(function(b,i){b.textContent=c[i]});
+    d.getElementById('open').href='arenaduel://j?c='+c;
+  }
+  // Safari says zh-TW, es-MX or no; the texts are filed as zh-Hant, es-419 and nb.
+  function best(tag){
+    var p=String(tag).split('-'),l=p[0].toLowerCase(),rest=p.slice(1).join('-').toUpperCase();
+    if(l==='zh')return /HANT|TW|HK|MO/.test(rest)?'zh-Hant':'zh-Hans';
+    if(l==='es')return !rest||rest==='ES'?'es':'es-419';
+    if(l==='pt')return !rest||rest==='BR'?'pt-BR':'pt-PT';
+    if(l==='fr'&&rest==='CA')return 'fr-CA';
+    l={no:'nb',nn:'nb',iw:'he','in':'id'}[l]||l;
+    return T[l]?l:null;
+  }
+  function show(l){
+    var t=T[l];
+    root.lang=l;root.dir=RTL.indexOf(l)<0?'ltr':'rtl';pick.value=l;d.title='Riposta: '+t.title;
+    d.querySelectorAll('[data-t]').forEach(function(e){e.textContent=t[e.getAttribute('data-t')]});
+    var help=d.getElementById('help');help.textContent='';
+    t.help.split(/(\{\w+\})/).forEach(function(s){
+      var bold=s==='{join}'?t.join:s==='{code}'?(good?c:'····'):null,e=bold===null?d.createTextNode(s):d.createElement('b');
+      if(bold!==null){e.textContent=bold;if(s==='{code}')e.dir='ltr'}
+      help.appendChild(e);
+    });
+  }
+  var asked=decodeURIComponent(location.hash.slice(1)),own=null;
+  (navigator.languages||[navigator.language||'en']).some(function(x){return own=best(x)});
+  show(T[asked]?asked:own||'en');
+  pick.onchange=function(){show(pick.value);history.replaceState(null,'','#'+pick.value)};
+}(document)
+</script>
+</body>
+</html>

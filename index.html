@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-tr="Riposta: aynı odada, tek bir ışın">Riposta: one beam, the same room</title>
+<meta name="description" content="An AR game for people in the same room. One beam goes back and forth between your iPhones, faster with every return.">
+<meta property="og:title" content="Riposta">
+<meta property="og:description" content="One beam, the same room, faster with every return. / Aynı odada tek bir ışın, her karşılıkta daha hızlı.">
+<meta property="og:image" content="https://playriposta.github.io/link.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6851909311">
+<meta name="theme-color" content="#3c3c3f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f6f7" media="(prefers-color-scheme: light)">
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark light;--ink:#f0f2f5;--quiet:#bfc2c9;--floor:#19191b;--wall:radial-gradient(130% 640px at 28% -80px,#4a4a4d,#2c2c2f 48%,#19191b);--line:#ffffff2e;--solid:#f0f2f5;--on:#0d0d0e}
+@media (prefers-color-scheme:light){:root{--ink:#17181a;--quiet:#4b4f57;--floor:#d6d7da;--wall:radial-gradient(130% 640px at 28% -80px,#fcfcfc,#e8e9eb 48%,#d6d7da);--line:#0000002e;--solid:#17181a;--on:#f6f6f7}}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{background:var(--floor);-webkit-text-size-adjust:100%}
+body{min-height:100vh;background:var(--wall) no-repeat;color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 max(20px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+header,main,footer{max-width:1080px;margin-inline:auto}
+a{color:inherit;text-underline-offset:.2em}
+h1,h2,h3,dt,.wide{font-stretch:expanded;font-weight:700;line-height:1.12;text-wrap:balance}
+:focus-visible{outline:3px solid;outline-offset:3px}
+
+.pick{position:absolute;opacity:0;width:1px;height:1px;top:0;left:0}
+#tr:checked~* .en,#en:checked~* .tr{display:none}
+header{display:flex;align-items:center;justify-content:space-between;padding-top:max(10px,env(safe-area-inset-top))}
+header .wide{font-size:20px;text-decoration:none;padding:11px 0}
+.lang{display:flex;gap:4px;margin-right:-10px}
+.lang label{display:flex;align-items:center;min-height:44px;padding:0 10px;font-size:15px;color:var(--quiet);cursor:pointer}
+#en:checked~header [for=en],#tr:checked~header [for=tr]{color:var(--ink);font-weight:600;text-decoration:underline 2px;text-underline-offset:.35em}
+#en:focus-visible~header [for=en],#tr:focus-visible~header [for=tr]{outline:3px solid;outline-offset:-4px;border-radius:12px}
+
+.hero{display:grid;gap:26px;padding:22px 0 8px}
+h1{font-size:clamp(31px,8.4vw,50px);letter-spacing:-.01em}
+.hero p{margin-top:14px;color:var(--quiet);max-width:34em}
+.main{display:inline-flex;align-items:center;justify-content:center;min-height:52px;margin-top:20px;padding:12px 22px;border-radius:12px;background:var(--solid);color:var(--on);font-weight:600;text-decoration:none}
+figure svg{display:block;width:100%;height:auto;border-radius:12px;background:#101012;color:#bfc2c9}
+figcaption{margin-top:8px;font-size:14px;color:var(--quiet)}
+
+section{padding-top:44px}
+h2{font-size:26px;margin-bottom:18px}
+.round{display:grid;gap:22px}
+h3{font-size:19px;margin-bottom:6px}
+.round p,dd,.two p{color:var(--quiet);max-width:38em}
+dl>div{border-top:1px solid var(--line);padding:14px 0}
+dt{font-size:19px;margin-bottom:4px}
+.two{display:grid;gap:44px}
+.two p+p{margin-top:10px}
+footer{margin-top:52px;border-top:1px solid var(--line);padding-top:8px;font-size:15px}
+footer a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;margin-right:22px}
+
+@media (min-width:700px){
+.hero{grid-template-columns:1fr 1.12fr;align-items:center;gap:34px;padding-top:18px}
+h1{font-size:clamp(31px,4vw,50px)}
+.round{grid-template-columns:repeat(3,1fr);gap:30px}
+dl>div{display:grid;grid-template-columns:12em 1fr;gap:20px}
+.two{grid-template-columns:1fr 1fr;gap:34px}
+}
+@media (min-width:700px) and (max-height:500px){
+.hero{padding-top:4px}
+h1{font-size:28px}
+.main{margin-top:16px}
+}
+
+/* The beam keeps the game's own rhythm: 1.15 s for the first flight, a tenth less with every return, never
+   under 0.42 s (Beam in Rules.swift). Nine flights, a miss, and whoever missed serves next. 18.39 s in all. */
+.beam{transform:translateX(214px)}
+@media (prefers-reduced-motion:no-preference){
+.beam{animation:volley 18.39s linear infinite}
+.left{animation:left 18.39s linear infinite}
+.right{animation:right 18.39s linear infinite}
+}
+@keyframes volley{0%{transform:translateX(90px);opacity:1}4.89%{transform:translateX(90px)}11.15%{transform:translateX(338px)}16.78%{transform:translateX(90px)}21.84%{transform:translateX(338px)}26.4%{transform:translateX(90px)}30.5%{transform:translateX(338px)}34.2%{transform:translateX(90px)}37.52%{transform:translateX(338px)}40.51%{transform:translateX(90px)}43.2%{transform:translateX(338px);opacity:1}45.11%{transform:translateX(498px);opacity:0}45.12%{transform:translateX(338px)}48.91%{opacity:0}50%{transform:translateX(338px);opacity:1}54.89%{transform:translateX(338px)}61.15%{transform:translateX(90px)}66.78%{transform:translateX(338px)}71.84%{transform:translateX(90px)}76.4%{transform:translateX(338px)}80.5%{transform:translateX(90px)}84.2%{transform:translateX(338px)}87.52%{transform:translateX(90px)}90.51%{transform:translateX(338px)}93.2%{transform:translateX(90px);opacity:1}95.11%{transform:translateX(-70px);opacity:0}95.12%{transform:translateX(90px)}98.91%{opacity:0}100%{transform:translateX(90px);opacity:1}}
+@keyframes right{0%,43.2%,49%,100%{opacity:1}44.6%,47%{opacity:.3}}
+@keyframes left{0%,93.2%,99%,100%{opacity:1}94.6%,97%{opacity:.3}}
+</style>
+</head>
+<body>
+<input class="pick" type="radio" name="lang" id="en" autocomplete="off" checked><input class="pick" type="radio" name="lang" id="tr" autocomplete="off">
+<script>
+!function(d){
+  var ok=/^(en|tr)$/,t=d.querySelector('title'),names={en:t.textContent,tr:t.dataset.tr},asked=location.hash.slice(1);
+  function show(l){d.getElementById(l).checked=true;d.documentElement.lang=l;d.title=names[l]}
+  var own=(navigator.languages||[navigator.language||'en']).map(function(x){return x.slice(0,2).toLowerCase()}).filter(function(x){return ok.test(x)})[0];
+  show(ok.test(asked)?asked:own||'en');
+  ['en','tr'].forEach(function(l){d.getElementById(l).onchange=function(){show(l);history.replaceState(null,'','#'+l)}});
+}(document)
+</script>
+<header>
+  <span class="wide">Riposta</span>
+  <div class="lang"><label for="en" lang="en">English</label><label for="tr" lang="tr">Türkçe</label></div>
+</header>
+
+<main>
+  <div class="hero">
+    <div>
+      <div class="en">
+        <h1>Send it back before it gets past you.</h1>
+        <p>Riposta is an AR game for people in the same room. One beam goes back and forth between your iPhones, faster with every return. Miss it and you lose a life.</p>
+        <a class="main" hidden data-live href="https://apps.apple.com/app/id6851909311">Get it from the App Store</a>
+      </div>
+      <div class="tr" lang="tr">
+        <h1>Işın seni geçmeden geri yolla.</h1>
+        <p>Riposta, aynı odadakiler için bir AR oyunu. iPhone’larınızın arasında tek bir ışın gidip gelir, her karşılıkta hızlanır. Kaçıran bir can kaybeder.</p>
+        <a class="main" hidden data-live href="https://apps.apple.com/app/id6851909311">App Store’dan indir</a>
+      </div>
+    </div>
+    <figure>
+      <svg viewBox="0 0 720 440" aria-hidden="true" fill="none" stroke="#8b8e96" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+        <!-- the room: walls with a window and a door -->
+        <path stroke="#63666d" stroke-width="13" stroke-linecap="butt" d="M322 20H20V420H548M652 420H700V20H492"/>
+        <path stroke="#63666d" d="M322 15H492M322 25H492"/>
+        <path stroke="#63666d" d="M548 420V316A104 104 0 0 1 652 420"/>
+        <!-- what stands in it, pushed to the walls -->
+        <g stroke="#5a5d64">
+          <rect x="62" y="36" width="196" height="72" rx="12"/><path d="M74 58H246M160 58V108"/>
+          <rect x="92" y="122" width="112" height="40" rx="8"/>
+          <rect x="150" y="384" width="210" height="26" rx="4"/><path stroke-width="5" d="M196 397H314"/>
+          <circle cx="652" cy="70" r="13"/><path d="M652 57c-6-16 2-24 0-28M665 70c16-6 22 2 28 0M652 83c6 16-2 22 0 28M639 70c-16 6-22-2-28 0M661 61c8-14 16-14 20-20M661 79c14 8 14 16 20 20M643 79c-8 14-16 14-20 20M643 61c-14-8-14-16-20-20"/>
+        </g>
+        <g transform="translate(150 282) rotate(-13.5)">
+          <!-- how far apart -->
+          <path stroke="#73767d" d="M0 72V96M428 72V96M0 84H166M262 84H428"/>
+          <text x="214" y="93" fill="currentColor" stroke="none" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="27">2–4 m</text>
+          <!-- two players, seen from above -->
+          <g class="left" stroke="#101012" fill="#f0f2f5"><path stroke="#f0f2f5" stroke-width="12" d="M6-32L50-9M6 32L50 9"/><ellipse rx="20" ry="43"/><circle cx="4" r="19"/><rect x="50" y="-18" width="9" height="36" rx="3" stroke="none"/></g>
+          <g transform="translate(428) rotate(180)"><g class="right" stroke="#101012" fill="#f0f2f5"><path stroke="#f0f2f5" stroke-width="12" d="M6-32L50-9M6 32L50 9"/><ellipse rx="20" ry="43"/><circle cx="4" r="19"/><rect x="50" y="-18" width="9" height="36" rx="3" stroke="none"/></g></g>
+          <g class="beam" stroke="#ff6b42"><path stroke-width="28" stroke-opacity=".22" d="M-18 0H18"/><path stroke-width="11" d="M-20 0H20"/></g>
+        </g>
+      </svg>
+      <figcaption><span class="en">Seen from above, at the pace of the game.</span><span class="tr" lang="tr">Yukarıdan bakış, oyunun kendi temposuyla.</span></figcaption>
+    </figure>
+  </div>
+
+  <section class="en">
+    <h2>How a round goes</h2>
+    <div class="round">
+      <div><h3>You look at each other</h3><p>Phones up, for a few seconds. That tells them where everybody stands, and the countdown runs. With three or four of you the guests take turns: the one whose phone beeps waves to whoever opened the room.</p></div>
+      <div><h3>The beam comes</h3><p>A ring closes on your screen. When it touches the inner one, tap Return or push the phone forward.</p></div>
+      <div><h3>You send it on, and move</h3><p>It flies to whoever you are looking at, and the floor burns where you stood. The next return has to come from another spot. Whoever misses the beam loses one of five lives.</p></div>
+    </div>
+  </section>
+  <section class="tr" lang="tr">
+    <h2>Bir tur nasıl geçer</h2>
+    <div class="round">
+      <div><h3>Birbirinize bakarsınız</h3><p>Telefonlar havada, birkaç saniye. Herkesin yerini böyle öğrenirler, sonra geri sayım başlar. Üç ya da dört kişiyseniz sırayla: telefonundan bip sesi gelen misafir, odayı açana el sallar.</p></div>
+      <div><h3>Işın gelir</h3><p>Ekranında bir halka daralır. İçtekine değdiği anda Karşıla’ya bas ya da telefonu ileri it.</p></div>
+      <div><h3>Geri yollar, yer değiştirirsin</h3><p>Kime bakıyorsan ona uçar, durduğun yerde de zemin yanar. Bir sonrakini başka bir yerden karşılaman gerekir. Kaçıranın beş canından biri eksilir.</p></div>
+    </div>
+  </section>
+
+  <section class="en">
+    <h2>Also in the game</h2>
+    <dl>
+      <div><dt>Skirmish</dt><dd>The second mode. Everybody fires at will, and five knockouts win the round. Hide behind the sofa: whoever cannot be seen cannot be hit.</dd></div>
+      <div><dt>Play alone</dt><dd>Both modes against a training robot that stands in your room.</dd></div>
+      <div><dt>Six launchers</dt><dd>Tempo, Meridian, Prism, Orbit, Umbra and Trio. Each one handles differently in Skirmish. In Volley they all do the same.</dd></div>
+    </dl>
+  </section>
+  <section class="tr" lang="tr">
+    <h2>Oyunda başka neler var</h2>
+    <dl>
+      <div><dt>Serbest ateş</dt><dd>İkinci mod. Herkes istediği gibi ateş eder, beş kez rakip düşüren turu alır. Koltuğun arkasına saklan: görünmeyen vurulmaz.</dd></div>
+      <div><dt>Tek başına oyna</dt><dd>İki mod da odanda duran bir antrenman robotuna karşı oynanır.</dd></div>
+      <div><dt>Altı fırlatıcı</dt><dd>Tempo, Meridian, Prism, Orbit, Umbra ve Trio. Serbest ateş’te her biri başka türlü kullanılır. Karşılık’ta altısı da aynı işi görür.</dd></div>
+    </dl>
+  </section>
+
+  <section class="en two">
+    <div><h2>What you need</h2><p>All players in the same place, each with their own iPhone with iOS 18 or later. A light on, a clear floor, at least two steps between you. Walk, do not run.</p><p>No account. The phones talk to each other directly.</p></div>
+    <div><h2>What costs money</h2><p>Free: five rounds in all in rooms you open, with up to four players and all six launchers. Any number of rounds in rooms of friends. The first five levels of the training robot, with the launcher Tempo.</p><p>The full game takes these limits away. You buy it in the app: once, and you keep it, or by the month until you cancel. Friends who join you do not have to buy anything.</p></div>
+  </section>
+  <section class="tr two" lang="tr">
+    <div><h2>Ne gerekiyor</h2><p>Bütün oyuncular aynı yerde olmalı, herkesin iOS 18 veya üstü yüklü kendi iPhone’u olmalı. Işık açık, yer boş, aranızda en az iki adım olsun. Yürüyün, koşmayın.</p><p>Hesap açmak yok. Telefonlar birbiriyle doğrudan konuşur.</p></div>
+    <div><h2>Neler paralı</h2><p>Ücretsiz olanlar: kendi açtığın odalarda toplam beş tur, dört kişiye kadar ve altı fırlatıcının hepsiyle. Arkadaşlarının odalarında istediğin kadar tur. Antrenman robotunun ilk beş seviyesi, Tempo ile.</p><p>Tam oyun bu sınırları kaldırır. Uygulamanın içinden alırsın: bir kez öder, hep kullanırsın ya da iptal edene kadar her ay ödersin. Sana katılan arkadaşlarının bir şey alması gerekmez.</p></div>
+  </section>
+</main>
+
+<footer>
+  <nav class="en" aria-label="More"><a href="support.html#en">Help and contact</a><a href="privacy.html#en">Privacy</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a></nav>
+  <nav class="tr" lang="tr" aria-label="Diğer sayfalar"><a href="support.html#tr">Yardım ve iletişim</a><a href="privacy.html#tr">Gizlilik</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Kullanım koşulları</a></nav>
+</footer>
+</body>
+</html>

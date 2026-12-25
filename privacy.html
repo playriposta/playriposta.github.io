@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-tr="Riposta: gizlilik politikası">Riposta: privacy policy</title>
+<meta name="description" content="What stays on your iPhone when you play Riposta, what the phones in a room tell each other, and what purchases need.">
+<meta name="theme-color" content="#3c3c3f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f6f7" media="(prefers-color-scheme: light)">
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark light;--ink:#f0f2f5;--quiet:#bfc2c9;--floor:#19191b;--wall:radial-gradient(130% 640px at 28% -80px,#4a4a4d,#2c2c2f 48%,#19191b);--line:#ffffff2e}
+@media (prefers-color-scheme:light){:root{--ink:#17181a;--quiet:#4b4f57;--floor:#d6d7da;--wall:radial-gradient(130% 640px at 28% -80px,#fcfcfc,#e8e9eb 48%,#d6d7da);--line:#0000002e}}
+*{box-sizing:border-box;margin:0}
+html{background:var(--floor);-webkit-text-size-adjust:100%}
+body{min-height:100vh;background:var(--wall) no-repeat;color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 max(20px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+header,main,footer{max-width:960px;margin-inline:auto}
+a{color:inherit;text-underline-offset:.2em}
+h1,h2,.wide{font-stretch:expanded;font-weight:700;line-height:1.12;text-wrap:balance}
+:focus-visible{outline:3px solid;outline-offset:3px}
+
+.pick{position:absolute;opacity:0;width:1px;height:1px;top:0;left:0}
+#tr:checked~* .en,#en:checked~* .tr{display:none}
+header{display:flex;align-items:center;justify-content:space-between;padding-top:max(10px,env(safe-area-inset-top))}
+header .wide{font-size:20px;text-decoration:none;padding:11px 0}
+.lang{display:flex;gap:4px;margin-right:-10px}
+.lang label{display:flex;align-items:center;min-height:44px;padding:0 10px;font-size:15px;color:var(--quiet);cursor:pointer}
+#en:checked~header [for=en],#tr:checked~header [for=tr]{color:var(--ink);font-weight:600;text-decoration:underline 2px;text-underline-offset:.35em}
+#en:focus-visible~header [for=en],#tr:focus-visible~header [for=tr]{outline:3px solid;outline-offset:-4px;border-radius:12px}
+
+h1{font-size:clamp(28px,7.4vw,40px);padding-top:22px}
+.lead{margin-top:14px;font-size:19px;line-height:1.45;max-width:35em}
+.date{margin:12px 0 30px;font-size:15px;color:var(--quiet)}
+section{border-top:1px solid var(--line);padding:20px 0 24px}
+h2{font-size:20px;margin-bottom:10px}
+section p,section li{max-width:38em;overflow-wrap:anywhere}
+section p+p,section p+div,div+p{margin-top:12px}
+ul{padding-left:1.15em;margin:8px 0 12px}
+li+li{margin-top:5px}
+footer{border-top:1px solid var(--line);padding-top:8px;font-size:15px}
+footer a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;margin-right:22px}
+
+@media (min-width:700px){
+h1{font-size:clamp(28px,4vw,40px)}
+section{display:grid;grid-template-columns:13em 1fr;gap:26px;padding:24px 0 28px}
+}
+</style>
+</head>
+<body>
+<input class="pick" type="radio" name="lang" id="en" autocomplete="off" checked><input class="pick" type="radio" name="lang" id="tr" autocomplete="off">
+<script>
+!function(d){
+  var ok=/^(en|tr)$/,t=d.querySelector('title'),names={en:t.textContent,tr:t.dataset.tr},asked=location.hash.slice(1);
+  function show(l){d.getElementById(l).checked=true;d.documentElement.lang=l;d.title=names[l]}
+  var own=(navigator.languages||[navigator.language||'en']).map(function(x){return x.slice(0,2).toLowerCase()}).filter(function(x){return ok.test(x)})[0];
+  show(ok.test(asked)?asked:own||'en');
+  ['en','tr'].forEach(function(l){d.getElementById(l).onchange=function(){show(l);history.replaceState(null,'','#'+l)}});
+}(document)
+</script>
+<header>
+  <a class="wide en" href="./#en">Riposta</a><a class="wide tr" lang="tr" href="./#tr">Riposta</a>
+  <div class="lang"><label for="en" lang="en">English</label><label for="tr" lang="tr">Türkçe</label></div>
+</header>
+
+<main>
+<div class="en">
+  <h1>What stays on your iPhone, and what does not</h1>
+  <p class="lead">Riposta asks for no account, shows no ads, tracks nobody and has no server of its own. The camera picture never leaves your iPhone, and the phones in a room talk to each other directly. What purchases need is described below.</p>
+  <p class="date">Privacy policy of 25 December 2026, for the iPhone game Riposta and this website</p>
+
+  <section>
+    <h2>The camera</h2>
+    <div>
+      <p>The game is drawn over the live picture of the camera. While you play, your iPhone looks in that picture for the QR code on a friend’s screen, for the floor, walls and tables, and for the people standing there. When you play alone, iPhones with a LiDAR sensor also measure walls and furniture, so that a beam can hit them.</p>
+      <p>All of this happens on the phone, in memory. No photo or video is saved, and none is sent anywhere. The game does not recognize faces, and it uses neither the microphone nor your location.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>The phones in a room</h2>
+    <div>
+      <p>Phones that play together tell each other what the round needs: the name you have typed (or a call sign, if you leave it empty), your launcher and team, whether you have the full game, your score and health, how many rounds you have won in that room, where your phone is inside the room and which way it points, your beams and what they hit, and where the other camera sees you. A random number, new for every room, gives you your seat back if the connection breaks.</p>
+      <p>All of it goes straight from phone to phone. There is no server in between, so we cannot see any of it, and the phones drop it when the room closes.</p>
+      <p>So that friends can find an open room, it is announced in your Wi-Fi network and to iPhones close by, with a random room name and the game’s version. Neither the name you have typed nor the code is in that announcement. Your iPhone may add its own name to it, the one under Settings > General > About.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>The picture of a round</h2>
+    <div>
+      <p>When a round is over, you can pass on a picture of it. Your iPhone draws it from what it knows about the round: the names, the score, the longest rally or the hits on the head, how far you walked, and as lines from above where everybody has walked and which way the beams flew. Nothing in it comes from the camera.</p>
+      <p>It goes only where you send it, and never to us. If you save it among your photos, iOS asks you first; the game can add the picture there, but it cannot see your other photos. The names of the others are on it, so ask them before you post it.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>What the game remembers</h2>
+    <div>
+      <p>Your settings (language, sound, vibration, flashes), your name in the game, the launcher you used last, your room code, and small notes such as which hints you no longer need, how many rounds you have finished, your longest rally and how strong the training robot has become. If you follow an invitation while the camera is switched off, the game also notes that code and ignores it after ten minutes.</p>
+      <p>These notes lie inside the game on your iPhone. They can be part of your iPhone’s own backup, and they are deleted together with the game.</p>
+      <p>One number stays when you delete the game: how many of your free rounds you have used. It lies in your iPhone’s keychain, so that it is still right when you install the game again. It is nothing but this number, and it does not reach us.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Purchases</h2>
+    <div>
+      <p>Apple sells, charges and refunds. We never see your name, your address or how you pay.</p>
+      <!-- RevenueCat -->
+      <div>
+        <p>What you have bought is looked up through RevenueCat, a company in the USA. The game contacts RevenueCat when it starts, even if you never buy anything. RevenueCat then receives:</p>
+        <ul>
+          <li>a random ID that it makes up for your copy of the game</li>
+          <li>your iPhone’s model, the iOS version and the game’s version</li>
+          <li>your preferred languages and the country of your App Store</li>
+          <li>the time at which the game got in touch</li>
+          <li>after a purchase, Apple’s record of it: product, date, price and currency, and with the monthly plan also when it renews and when it ends</li>
+          <li>your IP address, from which it works out your country</li>
+        </ul>
+        <p>We use this to unlock what you have paid for and to see how much is sold. It is not linked to your name, and it is not used for advertising or tracking. More in <a href="https://www.revenuecat.com/privacy">RevenueCat’s privacy policy</a>.</p>
+        <p>RevenueCat handles this data for us under <a href="https://www.revenuecat.com/dpa">a contract</a>: it may use the data only as we instruct, has to keep it confidential and safe, and has to delete it once we stop using RevenueCat. So your data is protected there just as it is on this page. It is kept for as long as we use RevenueCat, or until you ask us to delete it.</p>
+      </div>
+      <!-- /RevenueCat -->
+    </div>
+  </section>
+
+  <section>
+    <h2>This website</h2>
+    <div>
+      <p>It sets no cookies, loads nothing from other companies and counts no visits. On an iPhone, Safari itself asks Apple for the App Store banner at the top. The pages lie on GitHub Pages, and GitHub keeps the IP addresses of visitors for its own security (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>).</p>
+      <p>The address of an invitation contains the four digits of a room. They are only of use to somebody who is right there with you.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Questions and your rights</h2>
+    <div>
+      <p>Responsible for the game and this website is the developer named on the game’s App Store page. Write to <a href="mailto:anilsancarr@gmail.com">anilsancarr@gmail.com</a> if you want to know what is stored about you, or to have it corrected or deleted. We use your address and your message only to answer you.</p>
+      <p>We do not know who you are. If your question is about a purchase, please add the order number from Apple’s receipt, so that we can find it. You can also complain to the data protection authority where you live.</p>
+      <p>The game only asks what your friends should call you. It need not be your real name, you can leave it empty, and it never reaches us.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Changes</h2>
+    <p>If the game starts to handle data differently, this page changes with it, and so does the date at the top.</p>
+  </section>
+</div>
+
+<div class="tr" lang="tr">
+  <h1>Neler iPhone’unda kalır, neler kalmaz</h1>
+  <p class="lead">Riposta hesap istemez, reklam göstermez, kimseyi takip etmez. Kendine ait bir sunucusu da yok. Kamera görüntüsü iPhone’undan hiç çıkmaz, bir odadaki telefonlar birbiriyle doğrudan konuşur. Satın alma için nelerin gerektiği aşağıda yazıyor.</p>
+  <p class="date">Riposta oyununun ve bu sitenin gizlilik politikası, 25 Aralık 2026</p>
+
+  <section>
+    <h2>Kamera</h2>
+    <div>
+      <p>Oyun, kameranın canlı görüntüsünün üzerine çizilir. Sen oynarken iPhone’un bu görüntüde arkadaşının ekranındaki karekodu, zemini, duvarları, masaları ve orada duran insanları arar. Sen tek başına oynarken LiDAR sensörü olan iPhone’lar duvarları ve eşyaları da ölçer, ışınlar onlara çarpabilsin diye.</p>
+      <p>Bunların hepsi telefonun içinde, bellekte olup biter. Hiçbir fotoğraf ya da video kaydedilmez, hiçbir yere gönderilmez. Oyun yüz tanımaz. Mikrofonu da konumunu da kullanmaz.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Bir odadaki telefonlar</h2>
+    <div>
+      <p>Birlikte oynayan telefonlar birbirine turun gerektirdiği kadarını söyler: oyuna yazdığın adı (boş bırakırsan oyunun verdiği takma adı), fırlatıcını ve takımını, sende tam oyun olup olmadığını, puanını ve canını, o odada kaç tur kazandığını, telefonunun odanın neresinde olduğunu ve nereye baktığını, ışınlarını ve neye değdiklerini, karşıdaki kameranın seni nerede gördüğünü. Bir de her oda için yeniden üretilen rastgele bir numara var. Bağlantı koparsa yerini onunla geri alırsın.</p>
+      <p>Hepsi doğrudan telefondan telefona gider. Arada sunucu yok, yani bunları biz göremeyiz. Oda kapanınca telefonlar da unutur.</p>
+      <p>Açık bir oda, arkadaşların bulabilsin diye Wi-Fi ağında ve yakındaki iPhone’lara duyurulur. Duyuruda yalnızca rastgele bir oda adı ve oyunun sürümü var, oyuna yazdığın ad da kod da yok. iPhone’un buna kendi adını ekleyebilir (Ayarlar > Genel > Hakkında bölümündeki ad).</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Turun resmi</h2>
+    <div>
+      <p>Tur bitince onun bir resmini gönderebilirsin. iPhone’un bu resmi tur hakkında bildiklerinden çizer: adlar, skor, en uzun paslaşma ya da kafa vuruşları, senin ne kadar yürüdüğün, bir de herkesin yürüdüğü yol ile ışınların yönü, yukarıdan bakınca görünen çizgiler hâlinde. İçinde kameradan gelen hiçbir şey yok.</p>
+      <p>Resim yalnızca senin gönderdiğin yere gider, bize hiç gelmez. Fotoğraflarına kaydetmek istersen önce iOS sana sorar. Oyun resmi oraya ekleyebilir ama öteki fotoğraflarını göremez. Resimde ötekilerin adı da yazar, bir yerde paylaşmadan önce onlara sor.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Oyunun hatırladıkları</h2>
+    <div>
+      <p>Ayarların (dil, ses, titreşim, parlama), oyundaki adın, en son kullandığın fırlatıcı, oda kodun, bir de hangi ipuçlarına artık ihtiyacın olmadığı, kaç turu bitirdiğin, en uzun paslaşman ve antrenman robotunun hangi seviyeye geldiği gibi küçük notlar. Kamera izni kapalıyken bir davete dokunursan oyun o kodu da not eder, on dakika geçtikten sonra dikkate almaz.</p>
+      <p>Bu notlar iPhone’unda, oyunun içinde durur. iPhone’unun kendi yedeğine girebilir, oyunu sildiğinde onlar da silinir.</p>
+      <p>Oyunu sildiğinde tek bir sayı kalır: ücretsiz turlarından kaçını kullandığın. Oyunu yeniden kurarsan da doğru olsun diye iPhone’unun anahtar zincirinde durur. Yalnızca bu sayıdır, bize ulaşmaz.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Satın alımlar</h2>
+    <div>
+      <p>Satışı, ödemeyi ve iadeyi Apple yapar. Adını, adresini ve nasıl ödediğini biz hiç görmeyiz.</p>
+      <!-- RevenueCat -->
+      <div>
+        <p>Neyi satın aldığına, ABD’li bir şirket olan RevenueCat üzerinden bakılır. Oyun, hiçbir şey almasan bile açılırken RevenueCat’e bağlanır. RevenueCat’e o sırada şunlar gider:</p>
+        <ul>
+          <li>oyunun sendeki kopyası için ürettiği rastgele bir kimlik</li>
+          <li>iPhone’unun modeli, iOS sürümü ve oyunun sürümü</li>
+          <li>tercih ettiğin diller ve App Store’unun ülkesi</li>
+          <li>oyunun ne zaman bağlandığı</li>
+          <li>bir şey aldıysan Apple’ın kaydı: ürün, tarih, fiyat ve para birimi, aylık planda bir de ne zaman yenilendiği ve bittiği</li>
+          <li>IP adresin; ülkeni buradan çıkarır</li>
+        </ul>
+        <p>Bunları, parasını ödediğin şeyi açmak ve ne kadar satıldığını görmek için kullanırız. Adınla eşleştirilmez, reklam ya da takip için kullanılmaz. Ayrıntısı <a href="https://www.revenuecat.com/privacy">RevenueCat’in gizlilik politikasında</a> (İngilizce).</p>
+        <p>RevenueCat bu verileri bizim adımıza, <a href="https://www.revenuecat.com/dpa">bir sözleşmeyle</a> (İngilizce) işler: yalnızca bizim talimatımızla kullanabilir, gizli ve güvende tutmak, biz RevenueCat’i bırakınca da silmek zorundadır. Yani verilerin orada da bu sayfadaki kadar korunur. Biz RevenueCat’i kullandığımız sürece ya da sen silinmesini isteyene kadar saklanır.</p>
+      </div>
+      <!-- /RevenueCat -->
+    </div>
+  </section>
+
+  <section>
+    <h2>Bu site</h2>
+    <div>
+      <p>Çerez kullanmaz, başka şirketlerden bir şey yüklemez, ziyaretleri saymaz. iPhone’da Safari, üstteki App Store kutusunu kendisi Apple’dan alır. Sayfalar GitHub Pages’te durur. GitHub, ziyaretçilerin IP adreslerini kendi güvenliği için saklar (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’ın gizlilik bildirimi</a>, İngilizce).</p>
+      <p>Davet bağlantısının adresinde odanın dört rakamı yazar. Bu rakamlar yalnızca yanınızda duran birinin işine yarar.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Sorular ve hakların</h2>
+    <div>
+      <p>Oyundan ve bu siteden, oyunun App Store sayfasında adı yazan geliştirici sorumludur. Hakkında ne saklandığını öğrenmek, bir şeyi düzelttirmek ya da sildirmek istersen <a href="mailto:anilsancarr@gmail.com">anilsancarr@gmail.com</a> adresine yaz. Adresini ve mesajını yalnızca sana cevap vermek için kullanırız.</p>
+      <p>Biz senin kim olduğunu bilmeyiz. Sorun bir satın almayla ilgiliyse, bulabilmemiz için Apple’ın makbuzundaki sipariş numarasını da ekle. Yaşadığın yerdeki veri koruma kurumuna da başvurabilirsin.</p>
+      <p>Oyun yalnızca arkadaşlarının seni hangi adla göreceğini sorar. Gerçek adın olması gerekmez, boş da bırakabilirsin, bize hiç ulaşmaz.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Değişiklikler</h2>
+    <p>Oyun verileri başka türlü kullanmaya başlarsa bu sayfa da, üstteki tarih de onunla birlikte değişir.</p>
+  </section>
+</div>
+</main>
+
+<footer>
+  <nav class="en" aria-label="More"><a href="./#en">The game</a><a href="support.html#en">Help and contact</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a></nav>
+  <nav class="tr" lang="tr" aria-label="Diğer sayfalar"><a href="./#tr">Oyun</a><a href="support.html#tr">Yardım ve iletişim</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Kullanım koşulları</a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-tr="Riposta: yardım ve iletişim">Riposta: help and contact</title>
+<meta name="description" content="What to do when the phones do not find each other, when a return does not count or when a purchase is missing. And where to write.">
+<meta name="theme-color" content="#3c3c3f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f6f7" media="(prefers-color-scheme: light)">
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark light;--ink:#f0f2f5;--quiet:#bfc2c9;--floor:#19191b;--wall:radial-gradient(130% 640px at 28% -80px,#4a4a4d,#2c2c2f 48%,#19191b);--line:#ffffff2e}
+@media (prefers-color-scheme:light){:root{--ink:#17181a;--quiet:#4b4f57;--floor:#d6d7da;--wall:radial-gradient(130% 640px at 28% -80px,#fcfcfc,#e8e9eb 48%,#d6d7da);--line:#0000002e}}
+*{box-sizing:border-box;margin:0}
+html{background:var(--floor);-webkit-text-size-adjust:100%}
+body{min-height:100vh;background:var(--wall) no-repeat;color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 max(20px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+header,main,footer{max-width:960px;margin-inline:auto}
+a{color:inherit;text-underline-offset:.2em}
+h1,h2,.wide{font-stretch:expanded;font-weight:700;line-height:1.12;text-wrap:balance}
+:focus-visible{outline:3px solid;outline-offset:3px}
+
+.pick{position:absolute;opacity:0;width:1px;height:1px;top:0;left:0}
+#tr:checked~* .en,#en:checked~* .tr{display:none}
+header{display:flex;align-items:center;justify-content:space-between;padding-top:max(10px,env(safe-area-inset-top))}
+header .wide{font-size:20px;text-decoration:none;padding:11px 0}
+.lang{display:flex;gap:4px;margin-right:-10px}
+.lang label{display:flex;align-items:center;min-height:44px;padding:0 10px;font-size:15px;color:var(--quiet);cursor:pointer}
+#en:checked~header [for=en],#tr:checked~header [for=tr]{color:var(--ink);font-weight:600;text-decoration:underline 2px;text-underline-offset:.35em}
+#en:focus-visible~header [for=en],#tr:focus-visible~header [for=tr]{outline:3px solid;outline-offset:-4px;border-radius:12px}
+
+h1{font-size:clamp(28px,7.4vw,40px);padding-top:22px}
+.write{margin-top:14px;max-width:34em}
+.write a,.answer a{display:inline-block;padding:11px 0;margin:-11px 0;overflow-wrap:anywhere}
+.write a{font-weight:600}
+.write p+p{margin-top:10px;font-size:15px;color:var(--quiet)}
+h2{font-size:20px;margin:34px 0 10px}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:10px 0;font-weight:600;line-height:1.3;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:9px;height:9px;margin:0 5px 4px 0;border:solid var(--quiet);border-width:0 2px 2px 0;transform:rotate(45deg)}
+[open]>summary::after{transform:translateY(5px) rotate(225deg)}
+.answer{padding:0 0 18px;max-width:38em;color:var(--quiet)}
+.answer b{color:var(--ink);font-weight:600}
+.answer p+p{margin-top:10px}
+ul{padding-left:1.15em}
+li+li{margin-top:8px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:8px;font-size:15px}
+footer a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;margin-right:22px}
+
+@media (min-width:700px){
+.sides{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:44px}
+#tr:checked~* .sides.en,#en:checked~* .sides.tr{display:none}
+h1{font-size:clamp(28px,3.4vw,38px);padding-top:18px}
+.first>h2:first-child{margin-top:22px}
+}
+</style>
+</head>
+<body>
+<input class="pick" type="radio" name="lang" id="en" autocomplete="off" checked><input class="pick" type="radio" name="lang" id="tr" autocomplete="off">
+<script>
+!function(d){
+  var ok=/^(en|tr)$/,t=d.querySelector('title'),names={en:t.textContent,tr:t.dataset.tr},asked=location.hash.slice(1);
+  function show(l){d.getElementById(l).checked=true;d.documentElement.lang=l;d.title=names[l]}
+  var own=(navigator.languages||[navigator.language||'en']).map(function(x){return x.slice(0,2).toLowerCase()}).filter(function(x){return ok.test(x)})[0];
+  show(ok.test(asked)?asked:own||'en');
+  ['en','tr'].forEach(function(l){d.getElementById(l).onchange=function(){show(l);history.replaceState(null,'','#'+l)}});
+}(document)
+</script>
+<header>
+  <a class="wide en" href="./#en">Riposta</a><a class="wide tr" lang="tr" href="./#tr">Riposta</a>
+  <div class="lang"><label for="en" lang="en">English</label><label for="tr" lang="tr">Türkçe</label></div>
+</header>
+
+<main>
+<div class="en sides">
+  <div>
+    <h1>Help and contact</h1>
+    <div class="write">
+      <p>Write to <a href="mailto:anilsancarr@gmail.com">anilsancarr@gmail.com</a>.</p>
+      <p>It helps to know which iPhones you have, their iOS version, the version of the game (at the end of Settings) and what was on the screen.</p>
+    </div>
+  </div>
+  <div class="first">
+    <h2>Getting together</h2>
+    <details>
+      <summary>The phones do not find each other</summary>
+      <div class="answer">
+        <ul>
+          <li>Turn Wi-Fi on, on both iPhones, ideally on the same network. A VPN or Personal Hotspot can keep them from finding each other.</li>
+          <li>In the iPhone’s Settings, under Privacy &amp; Security &gt; Local Network, switch Riposta on. On both phones.</li>
+          <li>Are your friends in the middle of a round? Nobody new gets in while they play. Wait until it is over.</li>
+          <li>Type the four digits that are on the host’s screen right now. After <b>New code</b>, older digits and links no longer work.</li>
+          <li>Get the latest version from the App Store on both phones.</li>
+        </ul>
+      </div>
+    </details>
+    <details>
+      <summary>The ring stays empty while we look at each other</summary>
+      <div class="answer">
+        <p>Stand two to four meters apart, with a light on, and keep the other person’s head and shoulders in the picture. Both of you have to do it at the same time.</p>
+        <p>With three or four players it goes one after the other. The guest whose turn it is waves, and their phone beeps. Whoever opened the room turns to them and taps <b>Got them</b>, then the two look at each other until the ring is full.</p>
+        <p>With three or four players, if one phone cannot find its place, a button appears after a while for the one who opened the room: <b>Play without</b> that player.</p>
+      </div>
+    </details>
+    <details>
+      <summary>The connection breaks</summary>
+      <div class="answer">
+        <p>Stay close to the phone that opened the room. The game looks for the connection again by itself and keeps a seat for 20 seconds. If the one who opened the room leaves, it closes for everybody.</p>
+      </div>
+    </details>
+    <details>
+      <summary>How many can play?</summary>
+      <div class="answer">
+        <p>Two to four. All in the same place, each with their own iPhone. The game cannot be played over a distance.</p>
+      </div>
+    </details>
+    <details>
+      <summary>How do I change my name?</summary>
+      <div class="answer">
+        <p>Tap your name, in the room or on the screen where you type the code. It is also in the game’s Settings. Up to 16 letters. If you leave it empty, the game gives you a call sign.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Somebody is in the room who should not be there</summary>
+      <div class="answer">
+        <p>Before a round, the one who opened the room taps the cross next to that name, then <b>Remove</b>. The room gets a new code, so the old one no longer lets them in.</p>
+      </div>
+    </details>
+
+    <h2>During a round</h2>
+    <details>
+      <summary>Somebody is shown in the wrong spot</summary>
+      <div class="answer">
+        <p>The game corrects that by itself while you move about and see each other. If it stays wrong, the one who opened the room taps the cross, then <b>Back to the room</b>, and starts again. The phones then find everybody anew.</p>
+        <p>Whoever only watches should stay out of the picture as far as possible.</p>
+      </div>
+    </details>
+    <details>
+      <summary>I tapped, and the beam still got past me</summary>
+      <div class="answer">
+        <p>The floor burns where you last sent the beam from. You can still catch the beam there, but it only goes back once you take a step, in any direction. Take it at once: if you stay, you lose a life.</p>
+        <p>Tap <b>Return</b>, or push the phone forward, just as the orange ring touches the white one. Keep the phone turned towards the beam: a return does not count while you look away from it.</p>
+        <p>You have two taps for every beam. If the first came too early, the screen says so, and you can tap again.</p>
+      </div>
+    </details>
+    <details>
+      <summary>The launcher is locked</summary>
+      <div class="answer">
+        <p>That happens when you move too fast, or when you stand closer than about a meter to another player. Slow down or take a step back, and it works again.</p>
+      </div>
+    </details>
+    <details>
+      <summary>The launcher reloads slowly</summary>
+      <div class="answer">
+        <p>In Skirmish the floor burns where you reload. A second time in the same spot takes three times as long. Take a step: the orange ring on your screen closes as you walk, and when it is full, the launcher goes on at full speed.</p>
+      </div>
+    </details>
+    <details>
+      <summary>The game wants me to look around the room</summary>
+      <div class="answer">
+        <p>The iPhone is working out where it is. Turn a light on and move the phone slowly. A carpet or furniture with a pattern helps, a bare wall does not.</p>
+      </div>
+    </details>
+    <details>
+      <summary>The flashes are too much</summary>
+      <div class="answer">
+        <p>Switch on <b>Fewer flashes</b> in the game’s Settings. The game also follows Reduce Motion and Dim Flashing Lights in the iPhone’s accessibility settings.</p>
+      </div>
+    </details>
+
+    <h2>iPhone and purchases</h2>
+    <details>
+      <summary>Which iPhones can play?</summary>
+      <div class="answer"><p>Every iPhone with iOS 18 or later.</p></div>
+    </details>
+    <details>
+      <summary>How do I change the language?</summary>
+      <div class="answer">
+        <p>Open the game’s Settings and tap the first row, the one with the globe. The game has 47 languages, and the change shows at once.</p>
+      </div>
+    </details>
+    <details>
+      <summary>The camera is off</summary>
+      <div class="answer"><p>The game is played through the camera. Open the iPhone’s Settings, look for Riposta in the list of apps and switch the camera on.</p></div>
+    </details>
+    <details>
+      <summary>What is free, and what is the full game?</summary>
+      <div class="answer">
+        <p>Free: five rounds in all in rooms you open, any number of rounds in rooms of friends, and the first five levels of the training robot with the launcher Tempo.</p>
+        <p>The full game takes these limits away. You pay once and keep it (<b>Lifetime</b>), or you pay by the month (<b>Monthly</b>). Both open the same. It is in the game’s Settings, under <b>Full game</b>.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Does everybody have to buy it?</summary>
+      <div class="answer"><p>No. As long as one of you in the room has the full game, everybody in it can go on playing.</p></div>
+    </details>
+    <details>
+      <summary>How do I cancel the monthly plan?</summary>
+      <div class="answer">
+        <p>Open the game’s Settings and tap <b>Manage subscription</b>. Or open the iPhone’s Settings, tap your name, then Subscriptions. Do it at least a day before the plan renews. You keep the full game until the month you have paid for is over.</p>
+        <p>Deleting the game does not cancel the plan. Buying Lifetime does not cancel it either: the game reminds you then and takes you to the right page.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Something I bought is missing</summary>
+      <div class="answer"><p>Open Settings in the game and tap <b>Restore purchases</b>. The iPhone has to use the Apple Account that paid.</p></div>
+    </details>
+    <details>
+      <summary>I want my money back</summary>
+      <div class="answer"><p>Apple took the payment and decides about refunds: <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a></p></div>
+    </details>
+  </div>
+</div>
+
+<div class="tr sides" lang="tr">
+  <div>
+    <h1>Yardım ve iletişim</h1>
+    <div class="write">
+      <p>Bize yaz: <a href="mailto:anilsancarr@gmail.com">anilsancarr@gmail.com</a></p>
+      <p>Hangi iPhone’ları kullandığınızı, iOS sürümlerini, oyunun sürümünü (Ayarlar’ın en altında) ve ekranda ne yazdığını da eklersen işimiz kolaylaşır.</p>
+    </div>
+  </div>
+  <div class="first">
+    <h2>Bir araya gelirken</h2>
+    <details>
+      <summary>Telefonlar birbirini bulmuyor</summary>
+      <div class="answer">
+        <ul>
+          <li>İki iPhone’da da Wi-Fi açık olsun, mümkünse aynı ağda. VPN ya da Kişisel Erişim Noktası açıksa telefonlar birbirini bulamayabilir.</li>
+          <li>iPhone’un Ayarlar’ında, Gizlilik ve Güvenlik &gt; Yerel Ağ altında Riposta açık olsun. İki telefonda da.</li>
+          <li>Arkadaşların turun ortasında mı? Onlar oynarken odaya yeni kimse giremez, turun bitmesini bekle.</li>
+          <li>Odayı açanın ekranında şu an yazan dört rakamı yaz. <b>Yeni kod</b>’a basıldıysa eski rakamlar ve bağlantılar çalışmaz.</li>
+          <li>İki telefonda da App Store’daki son sürüm olsun.</li>
+        </ul>
+      </div>
+    </details>
+    <details>
+      <summary>Birbirimize bakıyoruz ama halka dolmuyor</summary>
+      <div class="answer">
+        <p>Aranızda iki ila dört metre olsun, ışık açık olsun, karşındakinin başı ve omuzları görüntüde kalsın. İkiniz aynı anda bakmalısınız.</p>
+        <p>Üç ya da dört kişiyken bu sırayla olur. Sırası gelen misafir el sallar, telefonu da bip sesi çıkarır. Odayı açan ona dönüp <b>Buldum</b>’a basar, sonra ikisi halka dolana kadar birbirine bakar.</p>
+        <p>Üç ya da dört kişiyken telefonlardan biri yerini bir türlü bulamazsa, odayı açanın ekranında bir süre sonra o oyuncu <b>olmadan oyna</b> düğmesi çıkar.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Bağlantı kopuyor</summary>
+      <div class="answer">
+        <p>Odayı açan telefonun yakınında kalın. Oyun bağlantıyı kendisi yeniden arar ve yerini 20 saniye tutar. Odayı açan çıkarsa oda herkes için kapanır.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Kaç kişi oynayabilir?</summary>
+      <div class="answer">
+        <p>İki, üç ya da dört. Herkes aynı yerde, herkes kendi iPhone’uyla. Uzaktan oynanmaz.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Adımı nasıl değiştiririm?</summary>
+      <div class="answer">
+        <p>Odada ya da kodu yazdığın ekranda adına dokun. Oyunun Ayarlar’ında da var. En fazla 16 harf olur. Boş bırakırsan oyun sana bir takma ad verir.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Odada olmaması gereken biri var</summary>
+      <div class="answer">
+        <p>Tur başlamadan önce odayı açan, o adın yanındaki çarpıya, sonra <b>Çıkar</b>’a basar. Odanın kodu değişir, eski kodla bir daha girilemez.</p>
+      </div>
+    </details>
+
+    <h2>Tur sırasında</h2>
+    <details>
+      <summary>Biri yanlış yerde görünüyor</summary>
+      <div class="answer">
+        <p>Siz hareket edip birbirinizi gördükçe oyun bunu kendisi düzeltir. Düzelmezse odayı açan çarpıya, sonra <b>Odaya dön</b>’e basıp turu yeniden başlatsın. Telefonlar herkesi baştan bulur.</p>
+        <p>Yalnızca izleyenler elden geldiğince görüntünün dışında dursun.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Bastım ama ışın yine de beni geçti</summary>
+      <div class="answer">
+        <p>Işını en son nereden yolladıysan orada zemin yanar. Orada durursan ışını yine yakalarsın ama ancak bir adım atınca geri gider, yönü fark etmez. Adımı hemen at, yerinde kalırsan can kaybedersin.</p>
+        <p>Turuncu halka beyaz halkaya değdiği anda <b>Karşıla</b>’ya bas ya da telefonu ileri it. Telefon ışına dönük olsun. Başka yere bakarken verdiğin karşılık sayılmaz.</p>
+        <p>Her ışın için iki dokunuşun var. İlki erken geldiyse ekranda yazar, bir daha bas.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Fırlatıcı kilitlendi</summary>
+      <div class="answer">
+        <p>Fazla hızlı hareket edince ya da başka bir oyuncuya yaklaşık bir metreden fazla yaklaşınca olur. Yavaşla ya da bir adım geri çekil, yeniden çalışır.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Fırlatıcı yavaş doluyor</summary>
+      <div class="answer">
+        <p>Serbest ateş’te doldurduğun yerde zemin yanar. Aynı yerde ikinci kez üç kat yavaş dolar. Bir adım at: yürüdükçe ekrandaki turuncu halka tamamlanır, tamamlanınca fırlatıcı hemen dolar.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Oyun, telefonu odada gezdirmemi istiyor</summary>
+      <div class="answer">
+        <p>iPhone o sırada nerede olduğunu çözüyor. Işığı aç, telefonu yavaş hareket ettir. Desenli bir halı ya da eşya işe yarar, bomboş bir duvar yaramaz.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Parlamalar fazla geliyor</summary>
+      <div class="answer">
+        <p>Oyunun Ayarlar’ında <b>Daha az parlama</b>’yı aç. Oyun, iPhone’unun erişilebilirlik ayarlarında hareketi ya da yanıp sönen ışıkları azalttıysan buna da uyar.</p>
+      </div>
+    </details>
+
+    <h2>iPhone ve satın alımlar</h2>
+    <details>
+      <summary>Hangi iPhone’larda oynanır?</summary>
+      <div class="answer"><p>iOS 18 veya üstü yüklü bütün iPhone’larda.</p></div>
+    </details>
+    <details>
+      <summary>Dili nasıl değiştiririm?</summary>
+      <div class="answer">
+        <p>Oyunun Ayarlar’ında ilk satıra, dünya simgeli olana dokun. Oyunda 47 dil var, seçtiğin hemen uygulanır.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Kamera kapalı</summary>
+      <div class="answer"><p>Oyun kamerayla oynanır. iPhone’un Ayarlar’ını aç, uygulamalar listesinde Riposta adını bul ve kamerayı aç.</p></div>
+    </details>
+    <details>
+      <summary>Ne ücretsiz, tam oyun ne?</summary>
+      <div class="answer">
+        <p>Ücretsiz olanlar: kendi açtığın odalarda toplam beş tur, arkadaşlarının odalarında istediğin kadar tur, bir de Tempo ile antrenman robotunun ilk beş seviyesi.</p>
+        <p>Tam oyun bu sınırları kaldırır. Bir kez öder, hep kullanırsın (<b>Ömür boyu</b>) ya da her ay ödersin (<b>Aylık</b>). İkisi de aynı şeyi açar. Oyunun Ayarlar’ında, <b>Tam oyun</b> satırında.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Herkesin alması gerekiyor mu?</summary>
+      <div class="answer"><p>Hayır. Odadakilerden birinde tam oyun varsa herkes oynamaya devam eder.</p></div>
+    </details>
+    <details>
+      <summary>Aylık planı nasıl iptal ederim?</summary>
+      <div class="answer">
+        <p>Oyunun Ayarlar’ında <b>Aboneliği yönet</b>’e dokun. Ya da iPhone’un Ayarlar’ını aç, önce adına, sonra Abonelikler’e dokun. Bunu plan yenilenmeden en az bir gün önce yap. Ödediğin ay bitene kadar tam oyun sende kalır.</p>
+        <p>Oyunu silmek planı iptal etmez. Ömür boyu almak da etmez: oyun bunu o sırada hatırlatır ve seni doğru sayfaya götürür.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Satın aldığım şey görünmüyor</summary>
+      <div class="answer"><p>Oyunda Ayarlar’ı aç, <b>Satın alımları geri yükle</b>’ye bas. iPhone’da, ödemeyi yapan Apple Hesabı açık olmalı.</p></div>
+    </details>
+    <details>
+      <summary>Paramı geri istiyorum</summary>
+      <div class="answer"><p>Ödemeyi Apple alır, iadeye de Apple karar verir: <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a></p></div>
+    </details>
+  </div>
+</div>
+</main>
+
+<footer>
+  <nav class="en" aria-label="More"><a href="./#en">The game</a><a href="privacy.html#en">Privacy</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a></nav>
+  <nav class="tr" lang="tr" aria-label="Diğer sayfalar"><a href="./#tr">Oyun</a><a href="privacy.html#tr">Gizlilik</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Kullanım koşulları</a></nav>
+</footer>
+</body>
+</html>
