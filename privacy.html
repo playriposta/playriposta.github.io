@@ -79,7 +79,7 @@ section{display:grid;grid-template-columns:13em 1fr;gap:26px;padding:24px 0 28px
   <section>
     <h2>The phones in a room</h2>
     <div>
-      <p>Phones that play together tell each other what the round needs: the name you have typed (or a call sign, if you leave it empty), your launcher and team, whether you have the full game, your score and health, how many rounds you have won in that room, where your phone is inside the room and which way it points, your beams and what they hit, and where the other camera sees you. A random number, new for every room, gives you your seat back if the connection breaks.</p>
+      <p>Phones that play together tell each other what the round needs. About you: the name you have typed (or a call sign, if you leave it empty), your launcher and team, whether you have the full game, your score and health, how many rounds you have won in that room and whether you want another one. About the room: how many free rounds whoever opened it has left. About your phone: where it is inside the room and which way it points, whether it knows its place and is still connected, and a clock that starts anew each time the game is opened, so that all phones count the same time. About the round: your beams and what they hit, and where the other camera sees you. A random number, new for every room, gives you your seat back if the connection breaks.</p>
       <p>All of it goes straight from phone to phone. There is no server in between, so we cannot see any of it, and the phones drop it when the room closes.</p>
       <p>So that friends can find an open room, it is announced in your Wi-Fi network and to iPhones close by, with a random room name and the game’s version. Neither the name you have typed nor the code is in that announcement. Your iPhone may add its own name to it, the one under Settings > General > About.</p>
     </div>
@@ -88,7 +88,7 @@ section{display:grid;grid-template-columns:13em 1fr;gap:26px;padding:24px 0 28px
   <section>
     <h2>The picture of a round</h2>
     <div>
-      <p>When a round is over, you can pass on a picture of it. Your iPhone draws it from what it knows about the round: the names, the score, the longest rally or the hits on the head, how far you walked, and as lines from above where everybody has walked and which way the beams flew. Nothing in it comes from the camera.</p>
+      <p>When a round is over, you can pass on a picture of it. Your iPhone draws it from what it knows about the round: the names, the score, the longest rally or the hits on the head, how far you walked, and, seen from above, where everybody has walked, which way the beams flew and where somebody was knocked out or lost a life. Nothing in it comes from the camera.</p>
       <p>It goes only where you send it, and never to us. If you save it among your photos, iOS asks you first; the game can add the picture there, but it cannot see your other photos. The names of the others are on it, so ask them before you post it.</p>
     </div>
   </section>
@@ -97,7 +97,7 @@ section{display:grid;grid-template-columns:13em 1fr;gap:26px;padding:24px 0 28px
     <h2>What the game remembers</h2>
     <div>
       <p>Your settings (language, sound, vibration, flashes), your name in the game, the launcher you used last, your room code, and small notes such as which hints you no longer need, how many rounds you have finished, your longest rally and how strong the training robot has become. If you follow an invitation while the camera is switched off, the game also notes that code and ignores it after ten minutes.</p>
-      <p>These notes lie inside the game on your iPhone. They can be part of your iPhone’s own backup, and they are deleted together with the game.</p>
+      <p>These notes lie inside the game on your iPhone, together with RevenueCat’s random ID and its last answer about your purchases (see below). They can be part of your iPhone’s own backup, and they are deleted together with the game.</p>
       <p>One number stays when you delete the game: how many of your free rounds you have used. It lies in your iPhone’s keychain, so that it is still right when you install the game again. It is nothing but this number, and it does not reach us.</p>
     </div>
   </section>
@@ -108,13 +108,15 @@ section{display:grid;grid-template-columns:13em 1fr;gap:26px;padding:24px 0 28px
       <p>Apple sells, charges and refunds. We never see your name, your address or how you pay.</p>
       <!-- RevenueCat -->
       <div>
-        <p>What you have bought is looked up through RevenueCat, a company in the USA. The game contacts RevenueCat when it starts, even if you never buy anything. RevenueCat then receives:</p>
+        <p>What you have bought is looked up through RevenueCat, a company in the USA. The game contacts RevenueCat when it starts, and when you come back to it if the last contact was more than five minutes ago, even if you never buy anything. RevenueCat then receives:</p>
         <ul>
           <li>a random ID that it makes up for your copy of the game</li>
           <li>your iPhone’s model, the iOS version and the game’s version</li>
           <li>your preferred languages and the country of your App Store</li>
           <li>the time at which the game got in touch</li>
+          <li>whether iOS allows the game to track you (the game never asks for that)</li>
           <li>after a purchase, Apple’s record of it: product, date, price and currency, and with the monthly plan also when it renews and when it ends</li>
+          <li>after a purchase, and when you restore purchases, also Apple’s record of when you first got the game and in which version</li>
           <li>your IP address, from which it works out your country</li>
         </ul>
         <p>We use this to unlock what you have paid for and to see how much is sold. It is not linked to your name, and it is not used for advertising or tracking. More in <a href="https://www.revenuecat.com/privacy">RevenueCat’s privacy policy</a>.</p>
@@ -163,7 +165,7 @@ section{display:grid;grid-template-columns:13em 1fr;gap:26px;padding:24px 0 28px
   <section>
     <h2>Bir odadaki telefonlar</h2>
     <div>
-      <p>Birlikte oynayan telefonlar birbirine turun gerektirdiği kadarını söyler: oyuna yazdığın adı (boş bırakırsan oyunun verdiği takma adı), fırlatıcını ve takımını, sende tam oyun olup olmadığını, puanını ve canını, o odada kaç tur kazandığını, telefonunun odanın neresinde olduğunu ve nereye baktığını, ışınlarını ve neye değdiklerini, karşıdaki kameranın seni nerede gördüğünü. Bir de her oda için yeniden üretilen rastgele bir numara var. Bağlantı koparsa yerini onunla geri alırsın.</p>
+      <p>Birlikte oynayan telefonlar birbirine turun gerektirdiği kadarını söyler. Seninle ilgili: oyuna yazdığın ad (boş bırakırsan oyunun verdiği takma ad), fırlatıcın ve takımın, sende tam oyun olup olmadığı, puanın ve canın, o odada kaç tur kazandığın ve bir tur daha isteyip istemediğin. Odayla ilgili: odayı açanın kaç ücretsiz turu kaldığı. Telefonunla ilgili: odanın neresinde olduğu ve nereye baktığı, yerini bilip bilmediği, hâlâ bağlı olup olmadığı, bir de oyun her açıldığında sıfırdan başlayan bir saat (bütün telefonlar aynı zamanı saysın diye). Turla ilgili: ışınların ve neye değdikleri, karşıdaki kameranın seni nerede gördüğü. Bir de her oda için yeniden üretilen rastgele bir numara var. Bağlantı koparsa yerini onunla geri alırsın.</p>
       <p>Hepsi doğrudan telefondan telefona gider. Arada sunucu yok, yani bunları biz göremeyiz. Oda kapanınca telefonlar da unutur.</p>
       <p>Açık bir oda, arkadaşların bulabilsin diye Wi-Fi ağında ve yakındaki iPhone’lara duyurulur. Duyuruda yalnızca rastgele bir oda adı ve oyunun sürümü var, oyuna yazdığın ad da kod da yok. iPhone’un buna kendi adını ekleyebilir (Ayarlar > Genel > Hakkında bölümündeki ad).</p>
     </div>
@@ -172,7 +174,7 @@ section{display:grid;grid-template-columns:13em 1fr;gap:26px;padding:24px 0 28px
   <section>
     <h2>Turun resmi</h2>
     <div>
-      <p>Tur bitince onun bir resmini gönderebilirsin. iPhone’un bu resmi tur hakkında bildiklerinden çizer: adlar, skor, en uzun paslaşma ya da kafa vuruşları, senin ne kadar yürüdüğün, bir de herkesin yürüdüğü yol ile ışınların yönü, yukarıdan bakınca görünen çizgiler hâlinde. İçinde kameradan gelen hiçbir şey yok.</p>
+      <p>Tur bitince onun bir resmini gönderebilirsin. iPhone’un bu resmi tur hakkında bildiklerinden çizer: adlar, skor, en uzun paslaşma ya da kafa vuruşları, senin ne kadar yürüdüğün, bir de yukarıdan bakışla herkesin yürüdüğü yol, ışınların yönü ve birinin düştüğü ya da can kaybettiği yerler. İçinde kameradan gelen hiçbir şey yok.</p>
       <p>Resim yalnızca senin gönderdiğin yere gider, bize hiç gelmez. Fotoğraflarına kaydetmek istersen önce iOS sana sorar. Oyun resmi oraya ekleyebilir ama öteki fotoğraflarını göremez. Resimde ötekilerin adı da yazar, bir yerde paylaşmadan önce onlara sor.</p>
     </div>
   </section>
@@ -181,7 +183,7 @@ section{display:grid;grid-template-columns:13em 1fr;gap:26px;padding:24px 0 28px
     <h2>Oyunun hatırladıkları</h2>
     <div>
       <p>Ayarların (dil, ses, titreşim, parlama), oyundaki adın, en son kullandığın fırlatıcı, oda kodun, bir de hangi ipuçlarına artık ihtiyacın olmadığı, kaç turu bitirdiğin, en uzun paslaşman ve antrenman robotunun hangi seviyeye geldiği gibi küçük notlar. Kamera izni kapalıyken bir davete dokunursan oyun o kodu da not eder, on dakika geçtikten sonra dikkate almaz.</p>
-      <p>Bu notlar iPhone’unda, oyunun içinde durur. iPhone’unun kendi yedeğine girebilir, oyunu sildiğinde onlar da silinir.</p>
+      <p>Bu notlar iPhone’unda, oyunun içinde durur. RevenueCat’in rastgele kimliği ve satın alımların hakkındaki son cevabı da oradadır (aşağıya bak). Hepsi iPhone’unun kendi yedeğine girebilir, oyunu sildiğinde silinir.</p>
       <p>Oyunu sildiğinde tek bir sayı kalır: ücretsiz turlarından kaçını kullandığın. Oyunu yeniden kurarsan da doğru olsun diye iPhone’unun anahtar zincirinde durur. Yalnızca bu sayıdır, bize ulaşmaz.</p>
     </div>
   </section>
@@ -192,13 +194,15 @@ section{display:grid;grid-template-columns:13em 1fr;gap:26px;padding:24px 0 28px
       <p>Satışı, ödemeyi ve iadeyi Apple yapar. Adını, adresini ve nasıl ödediğini biz hiç görmeyiz.</p>
       <!-- RevenueCat -->
       <div>
-        <p>Neyi satın aldığına, ABD’li bir şirket olan RevenueCat üzerinden bakılır. Oyun, hiçbir şey almasan bile açılırken RevenueCat’e bağlanır. RevenueCat’e o sırada şunlar gider:</p>
+        <p>Neyi satın aldığına, ABD’li bir şirket olan RevenueCat üzerinden bakılır. Oyun, hiçbir şey almasan bile açılırken RevenueCat’e bağlanır; oyuna geri döndüğünde de, son bağlantının üzerinden beş dakikadan fazla geçmişse. RevenueCat’e o sırada şunlar gider:</p>
         <ul>
           <li>oyunun sendeki kopyası için ürettiği rastgele bir kimlik</li>
           <li>iPhone’unun modeli, iOS sürümü ve oyunun sürümü</li>
           <li>tercih ettiğin diller ve App Store’unun ülkesi</li>
           <li>oyunun ne zaman bağlandığı</li>
+          <li>iOS’un oyuna seni takip etme izni verip vermediği (oyun bu izni hiç istemez)</li>
           <li>bir şey aldıysan Apple’ın kaydı: ürün, tarih, fiyat ve para birimi, aylık planda bir de ne zaman yenilendiği ve bittiği</li>
+          <li>bir şey aldığında ya da satın alımlarını geri yüklediğinde, Apple’ın bir kaydı daha: oyunu ilk ne zaman ve hangi sürümüyle indirdiğin</li>
           <li>IP adresin; ülkeni buradan çıkarır</li>
         </ul>
         <p>Bunları, parasını ödediğin şeyi açmak ve ne kadar satıldığını görmek için kullanırız. Adınla eşleştirilmez, reklam ya da takip için kullanılmaz. Ayrıntısı <a href="https://www.revenuecat.com/privacy">RevenueCat’in gizlilik politikasında</a> (İngilizce).</p>
